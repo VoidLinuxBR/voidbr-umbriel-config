@@ -57,13 +57,19 @@ post_install() {
 
 	# greetd: o config.toml é instalado em /usr/share/voidbr-umbriel-config/greetd/
 	# (e não direto em /etc/greetd/) para não conflitar com o voidbr-cosmic-config,
-	# que também traz um; os dois entram juntos na ISO fullx.
+	# que também traz um; os dois entram juntos na ISO multi.
+	# O noctalia-greeter fica em /usr/bin (versões antigas usavam /usr/local/bin);
+	# o config.toml já aponta para /usr/bin/noctalia-greeter-session.
 	install -Dm644 /usr/share/voidbr-umbriel-config/greetd/config.toml /etc/greetd/config.toml
 
-	if [ -f /usr/local/bin/noctalia-greeter-apply-appearance ]; then
-		/usr/local/bin/noctalia-greeter-apply-appearance --setup-system 2>/dev/null || true
-		chown -R _greeter:_greeter /var/lib/noctalia-greeter 2>/dev/null || true
-	fi
+	# aparência do greeter: /usr/bin, com /usr/local/bin só para instalação antiga
+	for apply in /usr/bin/noctalia-greeter-apply-appearance /usr/local/bin/noctalia-greeter-apply-appearance; do
+		if [ -x "$apply" ]; then
+			"$apply" --setup-system 2>/dev/null || true
+			chown -R _greeter:_greeter /var/lib/noctalia-greeter 2>/dev/null || true
+			break
+		fi
+	done
 
 	# Oculta aplicativos desnecessarios do menu do sistema
 	for app in footclient.desktop foot-server.desktop dev.noctalia.Noctalia.desktop noctalia-greeter.desktop mpv.desktop xfce4-about.desktop; do
