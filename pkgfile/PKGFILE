@@ -55,6 +55,11 @@ post_install() {
 		log "Finalizando instalação"
 	fi
 
+	# greetd: o config.toml é instalado em /usr/share/voidbr-umbriel-config/greetd/
+	# (e não direto em /etc/greetd/) para não conflitar com o voidbr-cosmic-config,
+	# que também traz um; os dois entram juntos na ISO fullx.
+	install -Dm644 /usr/share/voidbr-umbriel-config/greetd/config.toml /etc/greetd/config.toml
+
 	if [ -f /usr/local/bin/noctalia-greeter-apply-appearance ]; then
 		/usr/local/bin/noctalia-greeter-apply-appearance --setup-system 2>/dev/null || true
 		chown -R _greeter:_greeter /var/lib/noctalia-greeter 2>/dev/null || true
