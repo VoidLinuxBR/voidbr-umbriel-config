@@ -1,0 +1,251 @@
+# Chili Tradutor Go - 2.1.31-20261203
+# Copyright (C) 2019-2026 Vilmar Catafesta <vcatafesta@gmail.com>
+# This file is distributed under the same license as the voidbr-umbriel-shortcuts package.
+msgid ""
+msgstr ""
+"Project-Id-Version: voidbr-umbriel-shortcuts\n"
+"POT-Creation-Date: 2026-12-11 16:55-0400\n"
+"PO-Revision-Date: 2026-12-11 16:55-0400\n"
+"Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
+"Language-Team: ja <https://github.com/chililinux/chili-tradutor-go>\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:19
+msgid "Aplicativos"
+msgstr "アプリケーション"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:20
+msgid "Abrir o lançador de aplicativos do Noctalia"
+msgstr "Noctalia のアプリランチャーを開く"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:21
+msgid "Abrir o terminal foot"
+msgstr "foot 端末を開く"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:22
+msgid "Capturar a tela"
+msgstr "画面をキャプチャ"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:23
+msgid "Capturar a tela inteira"
+msgstr "画面全体をキャプチャ"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:25
+msgid "Foco"
+msgstr "フォーカス"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:26
+msgid "Mover o foco para baixo"
+msgstr "フォーカスを下へ"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:27
+msgid "Focar a próxima janela"
+msgstr "次のウィンドウにフォーカス"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:28
+msgid "Mover o foco para a esquerda"
+msgstr "フォーカスを左へ"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:29
+msgid "Mover o foco para cima"
+msgstr "フォーカスを上へ"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:30
+msgid "Mover o foco para a direita"
+msgstr "フォーカスを右へ"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:31
+msgid "Alternar o foco entre janelas flutuantes"
+msgstr "フローティングウィンドウ間でフォーカスを切り替え"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:33
+msgid "Mover e redimensionar"
+msgstr "移動とサイズ変更"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:34
+msgid "Alternar a extensão principal da coluna"
+msgstr "列の基本幅を切り替え"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:35
+msgid "Mover a janela para baixo"
+msgstr "ウィンドウを下へ移動"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:36
+msgid "Mover a coluna para a esquerda"
+msgstr "列を左へ移動"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:37
+msgid "Alternar a extensão principal da coluna (inverso)"
+msgstr "列の基本幅を切り替え（逆順）"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:38
+msgid "Mover a coluna para a direita"
+msgstr "列を右へ移動"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:39
+msgid "Mover a janela para cima"
+msgstr "ウィンドウを上へ移動"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:41
+msgid "Abas"
+msgstr "タブ"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:42
+msgid "Alternar a coluna entre abas e empilhamento"
+msgstr "列をタブ表示と積み重ねで切り替え"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:43
+msgid "Focar a aba anterior"
+msgstr "前のタブにフォーカス"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:44
+msgid "Focar a próxima aba"
+msgstr "次のタブにフォーカス"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:45
+msgid "Juntar a janela à coluna da esquerda (vira aba)"
+msgstr "ウィンドウを左の列に結合（タブになる）"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:46
+msgid "Juntar a janela à coluna da direita (vira aba)"
+msgstr "ウィンドウを右の列に結合（タブになる）"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:47
+msgid "Tirar a janela da aba, para a esquerda"
+msgstr "ウィンドウをタブから左へ出す"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:48
+msgid "Tirar a janela da aba, para a direita"
+msgstr "ウィンドウをタブから右へ出す"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:49
+msgid "Puxar a janela da esquerda para esta coluna"
+msgstr "左のウィンドウをこの列に取り込む"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:50
+msgid "Puxar a janela da direita para esta coluna"
+msgstr "右のウィンドウをこの列に取り込む"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:51
+msgid "Rolar sobre as abas"
+msgstr "タブの上でスクロール"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:51
+msgid "Alternar entre as abas"
+msgstr "タブを切り替え"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:52
+msgid "Clique do meio na aba"
+msgstr "タブを中クリック"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:52
+msgid "Fechar a aba"
+msgstr "タブを閉じる"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:54
+msgid "Janelas"
+msgstr "ウィンドウ"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:55 usr/local/bin/voidbr-umbriel-shortcuts:56
+msgid "Alternar maximização da janela"
+msgstr "ウィンドウの最大化を切り替え"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:56
+msgid "duplo clique direito"
+msgstr "右ダブルクリック"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:57
+msgid "Alternar tela cheia"
+msgstr "全画面表示の切り替え"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:58
+msgid "Maximizar a janela até as bordas"
+msgstr "ウィンドウを端まで最大化"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:59
+msgid "Fixar ou desafixar a janela"
+msgstr "ウィンドウを固定 / 固定解除"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:60
+msgid "Fechar a janela"
+msgstr "ウィンドウを閉じる"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:61
+msgid "Alternar janela flutuante"
+msgstr "ウィンドウのフローティングを切り替え"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:62
+msgid "Alternar todas as janelas para flutuante"
+msgstr "すべてのウィンドウのフローティングを切り替え"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:64
+msgid "Área temporária"
+msgstr "スクラッチパッド"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:65
+msgid "Restaurar janela da área temporária"
+msgstr "スクラッチパッドからウィンドウを戻す"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:66
+msgid "Mover janela para a área temporária"
+msgstr "ウィンドウをスクラッチパッドへ移動"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:67
+msgid "Mostrar ou ocultar a área temporária"
+msgstr "スクラッチパッドを表示 / 非表示"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:68
+msgid "Focar a próxima janela da área temporária"
+msgstr "スクラッチパッドの次のウィンドウにフォーカス"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:70
+msgid "Áreas de trabalho"
+msgstr "ワークスペース"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:71
+msgid "Alternar para a área de trabalho de 1 a 9"
+msgstr "ワークスペース 1〜9 へ切り替え"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:72
+msgid "Mover janela para a área de trabalho de 1 a 9"
+msgstr "ウィンドウをワークスペース 1〜9 へ移動"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:74
+msgid "Visão geral"
+msgstr "オーバービュー"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:75
+msgid "Mostrar ou ocultar a visão geral"
+msgstr "オーバービューを表示 / 非表示"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:77
+msgid "Sistema"
+msgstr "システム"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:78
+msgid "Encerrar a sessão"
+msgstr "ログアウト"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:79
+msgid "Ativar ou desativar a inibição de atalhos"
+msgstr "ショートカット無効化のオン / オフ"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:80
+msgid "Mod + ? ou /"
+msgstr "Mod + ? または /"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:80
+msgid "Mostrar ou ocultar este guia de atalhos"
+msgstr "このショートカット一覧を表示 / 非表示"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:145 usr/local/bin/voidbr-umbriel-shortcuts:159
+msgid "Atalhos do Umbriel"
+msgstr "Umbriel のショートカット"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:180
+msgid "Mod = Super · pressione qualquer tecla para fechar"
+msgstr "Mod = Super · 任意のキーで閉じる"

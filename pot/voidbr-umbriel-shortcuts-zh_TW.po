@@ -1,0 +1,251 @@
+# Chili Tradutor Go - 2.1.31-20261203
+# Copyright (C) 2019-2026 Vilmar Catafesta <vcatafesta@gmail.com>
+# This file is distributed under the same license as the voidbr-umbriel-shortcuts package.
+msgid ""
+msgstr ""
+"Project-Id-Version: voidbr-umbriel-shortcuts\n"
+"POT-Creation-Date: 2026-12-11 16:55-0400\n"
+"PO-Revision-Date: 2026-12-11 16:55-0400\n"
+"Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
+"Language-Team: zh_TW <https://github.com/chililinux/chili-tradutor-go>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:19
+msgid "Aplicativos"
+msgstr "應用程式"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:20
+msgid "Abrir o lançador de aplicativos do Noctalia"
+msgstr "開啟 Noctalia 應用程式啟動器"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:21
+msgid "Abrir o terminal foot"
+msgstr "開啟 foot 終端機"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:22
+msgid "Capturar a tela"
+msgstr "擷取螢幕"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:23
+msgid "Capturar a tela inteira"
+msgstr "擷取全螢幕"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:25
+msgid "Foco"
+msgstr "焦點"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:26
+msgid "Mover o foco para baixo"
+msgstr "焦點向下移動"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:27
+msgid "Focar a próxima janela"
+msgstr "聚焦下一個視窗"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:28
+msgid "Mover o foco para a esquerda"
+msgstr "焦點向左移動"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:29
+msgid "Mover o foco para cima"
+msgstr "焦點向上移動"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:30
+msgid "Mover o foco para a direita"
+msgstr "焦點向右移動"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:31
+msgid "Alternar o foco entre janelas flutuantes"
+msgstr "在浮動視窗之間切換焦點"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:33
+msgid "Mover e redimensionar"
+msgstr "移動和調整大小"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:34
+msgid "Alternar a extensão principal da coluna"
+msgstr "切換欄的主寬度"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:35
+msgid "Mover a janela para baixo"
+msgstr "將視窗向下移動"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:36
+msgid "Mover a coluna para a esquerda"
+msgstr "將欄向左移動"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:37
+msgid "Alternar a extensão principal da coluna (inverso)"
+msgstr "切換欄的主寬度（反向）"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:38
+msgid "Mover a coluna para a direita"
+msgstr "將欄向右移動"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:39
+msgid "Mover a janela para cima"
+msgstr "將視窗向上移動"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:41
+msgid "Abas"
+msgstr "分頁"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:42
+msgid "Alternar a coluna entre abas e empilhamento"
+msgstr "在分頁和堆疊之間切換欄"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:43
+msgid "Focar a aba anterior"
+msgstr "聚焦上一個分頁"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:44
+msgid "Focar a próxima aba"
+msgstr "聚焦下一個分頁"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:45
+msgid "Juntar a janela à coluna da esquerda (vira aba)"
+msgstr "將視窗併入左側欄（成為分頁）"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:46
+msgid "Juntar a janela à coluna da direita (vira aba)"
+msgstr "將視窗併入右側欄（成為分頁）"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:47
+msgid "Tirar a janela da aba, para a esquerda"
+msgstr "將視窗移出分頁，向左"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:48
+msgid "Tirar a janela da aba, para a direita"
+msgstr "將視窗移出分頁，向右"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:49
+msgid "Puxar a janela da esquerda para esta coluna"
+msgstr "將左側視窗拉入此欄"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:50
+msgid "Puxar a janela da direita para esta coluna"
+msgstr "將右側視窗拉入此欄"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:51
+msgid "Rolar sobre as abas"
+msgstr "在分頁上捲動"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:51
+msgid "Alternar entre as abas"
+msgstr "在分頁之間切換"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:52
+msgid "Clique do meio na aba"
+msgstr "在分頁上按中鍵"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:52
+msgid "Fechar a aba"
+msgstr "關閉分頁"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:54
+msgid "Janelas"
+msgstr "視窗"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:55 usr/local/bin/voidbr-umbriel-shortcuts:56
+msgid "Alternar maximização da janela"
+msgstr "切換視窗最大化"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:56
+msgid "duplo clique direito"
+msgstr "右鍵按兩下"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:57
+msgid "Alternar tela cheia"
+msgstr "切換全螢幕"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:58
+msgid "Maximizar a janela até as bordas"
+msgstr "將視窗最大化到邊緣"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:59
+msgid "Fixar ou desafixar a janela"
+msgstr "釘選或取消釘選視窗"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:60
+msgid "Fechar a janela"
+msgstr "關閉視窗"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:61
+msgid "Alternar janela flutuante"
+msgstr "切換視窗浮動"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:62
+msgid "Alternar todas as janelas para flutuante"
+msgstr "切換所有視窗為浮動"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:64
+msgid "Área temporária"
+msgstr "暫存區"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:65
+msgid "Restaurar janela da área temporária"
+msgstr "從暫存區還原視窗"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:66
+msgid "Mover janela para a área temporária"
+msgstr "將視窗移到暫存區"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:67
+msgid "Mostrar ou ocultar a área temporária"
+msgstr "顯示或隱藏暫存區"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:68
+msgid "Focar a próxima janela da área temporária"
+msgstr "聚焦暫存區的下一個視窗"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:70
+msgid "Áreas de trabalho"
+msgstr "工作區"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:71
+msgid "Alternar para a área de trabalho de 1 a 9"
+msgstr "切換到工作區 1 到 9"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:72
+msgid "Mover janela para a área de trabalho de 1 a 9"
+msgstr "將視窗移到工作區 1 到 9"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:74
+msgid "Visão geral"
+msgstr "概覽"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:75
+msgid "Mostrar ou ocultar a visão geral"
+msgstr "顯示或隱藏概覽"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:77
+msgid "Sistema"
+msgstr "系統"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:78
+msgid "Encerrar a sessão"
+msgstr "登出"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:79
+msgid "Ativar ou desativar a inibição de atalhos"
+msgstr "開啟或關閉快速鍵抑制"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:80
+msgid "Mod + ? ou /"
+msgstr "Mod + ? 或 /"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:80
+msgid "Mostrar ou ocultar este guia de atalhos"
+msgstr "顯示或隱藏本快速鍵指南"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:145 usr/local/bin/voidbr-umbriel-shortcuts:159
+msgid "Atalhos do Umbriel"
+msgstr "Umbriel 快速鍵"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:180
+msgid "Mod = Super · pressione qualquer tecla para fechar"
+msgstr "Mod = Super · 按任意鍵關閉"

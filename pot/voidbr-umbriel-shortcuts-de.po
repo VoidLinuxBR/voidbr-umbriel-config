@@ -1,0 +1,251 @@
+# Chili Tradutor Go - 2.1.31-20261203
+# Copyright (C) 2019-2026 Vilmar Catafesta <vcatafesta@gmail.com>
+# This file is distributed under the same license as the voidbr-umbriel-shortcuts package.
+msgid ""
+msgstr ""
+"Project-Id-Version: voidbr-umbriel-shortcuts\n"
+"POT-Creation-Date: 2026-12-11 16:55-0400\n"
+"PO-Revision-Date: 2026-12-11 16:55-0400\n"
+"Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
+"Language-Team: de <https://github.com/chililinux/chili-tradutor-go>\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:19
+msgid "Aplicativos"
+msgstr "Anwendungen"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:20
+msgid "Abrir o lançador de aplicativos do Noctalia"
+msgstr "Anwendungsstarter von Noctalia öffnen"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:21
+msgid "Abrir o terminal foot"
+msgstr "Terminal foot öffnen"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:22
+msgid "Capturar a tela"
+msgstr "Bildschirmfoto aufnehmen"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:23
+msgid "Capturar a tela inteira"
+msgstr "Bildschirmfoto des ganzen Bildschirms"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:25
+msgid "Foco"
+msgstr "Fokus"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:26
+msgid "Mover o foco para baixo"
+msgstr "Fokus nach unten"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:27
+msgid "Focar a próxima janela"
+msgstr "Nächstes Fenster fokussieren"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:28
+msgid "Mover o foco para a esquerda"
+msgstr "Fokus nach links"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:29
+msgid "Mover o foco para cima"
+msgstr "Fokus nach oben"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:30
+msgid "Mover o foco para a direita"
+msgstr "Fokus nach rechts"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:31
+msgid "Alternar o foco entre janelas flutuantes"
+msgstr "Fokus zwischen schwebenden Fenstern wechseln"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:33
+msgid "Mover e redimensionar"
+msgstr "Verschieben und Größe ändern"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:34
+msgid "Alternar a extensão principal da coluna"
+msgstr "Hauptbreite der Spalte wechseln"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:35
+msgid "Mover a janela para baixo"
+msgstr "Fenster nach unten verschieben"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:36
+msgid "Mover a coluna para a esquerda"
+msgstr "Spalte nach links verschieben"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:37
+msgid "Alternar a extensão principal da coluna (inverso)"
+msgstr "Hauptbreite der Spalte wechseln (rückwärts)"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:38
+msgid "Mover a coluna para a direita"
+msgstr "Spalte nach rechts verschieben"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:39
+msgid "Mover a janela para cima"
+msgstr "Fenster nach oben verschieben"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:41
+msgid "Abas"
+msgstr "Tabs"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:42
+msgid "Alternar a coluna entre abas e empilhamento"
+msgstr "Spalte zwischen Tabs und Stapel umschalten"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:43
+msgid "Focar a aba anterior"
+msgstr "Vorherigen Tab fokussieren"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:44
+msgid "Focar a próxima aba"
+msgstr "Nächsten Tab fokussieren"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:45
+msgid "Juntar a janela à coluna da esquerda (vira aba)"
+msgstr "Fenster an die linke Spalte anfügen (wird zum Tab)"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:46
+msgid "Juntar a janela à coluna da direita (vira aba)"
+msgstr "Fenster an die rechte Spalte anfügen (wird zum Tab)"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:47
+msgid "Tirar a janela da aba, para a esquerda"
+msgstr "Fenster aus dem Tab lösen, nach links"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:48
+msgid "Tirar a janela da aba, para a direita"
+msgstr "Fenster aus dem Tab lösen, nach rechts"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:49
+msgid "Puxar a janela da esquerda para esta coluna"
+msgstr "Linkes Fenster in diese Spalte holen"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:50
+msgid "Puxar a janela da direita para esta coluna"
+msgstr "Rechtes Fenster in diese Spalte holen"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:51
+msgid "Rolar sobre as abas"
+msgstr "Über den Tabs scrollen"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:51
+msgid "Alternar entre as abas"
+msgstr "Zwischen Tabs wechseln"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:52
+msgid "Clique do meio na aba"
+msgstr "Mittelklick auf den Tab"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:52
+msgid "Fechar a aba"
+msgstr "Tab schließen"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:54
+msgid "Janelas"
+msgstr "Fenster"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:55 usr/local/bin/voidbr-umbriel-shortcuts:56
+msgid "Alternar maximização da janela"
+msgstr "Fenstermaximierung umschalten"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:56
+msgid "duplo clique direito"
+msgstr "Doppelklick rechts"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:57
+msgid "Alternar tela cheia"
+msgstr "Vollbild ein/aus"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:58
+msgid "Maximizar a janela até as bordas"
+msgstr "Fenster bis zu den Rändern maximieren"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:59
+msgid "Fixar ou desafixar a janela"
+msgstr "Fenster anheften oder lösen"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:60
+msgid "Fechar a janela"
+msgstr "Fenster schließen"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:61
+msgid "Alternar janela flutuante"
+msgstr "Schwebendes Fenster umschalten"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:62
+msgid "Alternar todas as janelas para flutuante"
+msgstr "Alle Fenster schwebend umschalten"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:64
+msgid "Área temporária"
+msgstr "Ablage"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:65
+msgid "Restaurar janela da área temporária"
+msgstr "Fenster aus der Ablage wiederherstellen"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:66
+msgid "Mover janela para a área temporária"
+msgstr "Fenster in die Ablage verschieben"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:67
+msgid "Mostrar ou ocultar a área temporária"
+msgstr "Ablage ein- oder ausblenden"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:68
+msgid "Focar a próxima janela da área temporária"
+msgstr "Nächstes Fenster der Ablage fokussieren"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:70
+msgid "Áreas de trabalho"
+msgstr "Arbeitsflächen"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:71
+msgid "Alternar para a área de trabalho de 1 a 9"
+msgstr "Zur Arbeitsfläche 1 bis 9 wechseln"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:72
+msgid "Mover janela para a área de trabalho de 1 a 9"
+msgstr "Fenster auf Arbeitsfläche 1 bis 9 verschieben"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:74
+msgid "Visão geral"
+msgstr "Übersicht"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:75
+msgid "Mostrar ou ocultar a visão geral"
+msgstr "Übersicht ein- oder ausblenden"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:77
+msgid "Sistema"
+msgstr "System"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:78
+msgid "Encerrar a sessão"
+msgstr "Abmelden"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:79
+msgid "Ativar ou desativar a inibição de atalhos"
+msgstr "Tastenkürzel-Sperre ein- oder ausschalten"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:80
+msgid "Mod + ? ou /"
+msgstr "Mod + ? oder /"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:80
+msgid "Mostrar ou ocultar este guia de atalhos"
+msgstr "Diese Tastenkürzel-Übersicht ein- oder ausblenden"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:145 usr/local/bin/voidbr-umbriel-shortcuts:159
+msgid "Atalhos do Umbriel"
+msgstr "Umbriel-Tastenkürzel"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:180
+msgid "Mod = Super · pressione qualquer tecla para fechar"
+msgstr "Mod = Super · beliebige Taste zum Schließen"

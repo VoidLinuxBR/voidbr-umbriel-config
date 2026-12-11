@@ -3,10 +3,30 @@
 <action>
 	<icon>foot</icon>
 	<name>Abrir terminal aqui</name>
+	<name xml:lang="en">Open terminal here</name>
+	<name xml:lang="es">Abrir terminal aquí</name>
+	<name xml:lang="fr">Ouvrir un terminal ici</name>
+	<name xml:lang="it">Apri terminale qui</name>
+	<name xml:lang="de">Terminal hier öffnen</name>
+	<name xml:lang="ru">Открыть терминал здесь</name>
+	<name xml:lang="ja">ここで端末を開く</name>
+	<name xml:lang="ko">여기서 터미널 열기</name>
+	<name xml:lang="zh_CN">在此打开终端</name>
+	<name xml:lang="zh_TW">在此開啟終端機</name>
 	<submenu></submenu>
 	<unique-id>1790510105418771-1</unique-id>
 	<command>foot -D %f</command>
 	<description>Abrir terminal nesta pasta</description>
+	<description xml:lang="en">Open a terminal in this folder</description>
+	<description xml:lang="es">Abrir una terminal en esta carpeta</description>
+	<description xml:lang="fr">Ouvrir un terminal dans ce dossier</description>
+	<description xml:lang="it">Apri un terminale in questa cartella</description>
+	<description xml:lang="de">Terminal in diesem Ordner öffnen</description>
+	<description xml:lang="ru">Открыть терминал в этой папке</description>
+	<description xml:lang="ja">このフォルダーで端末を開く</description>
+	<description xml:lang="ko">이 폴더에서 터미널 열기</description>
+	<description xml:lang="zh_CN">在此文件夹中打开终端</description>
+	<description xml:lang="zh_TW">在此資料夾中開啟終端機</description>
 	<range>*</range>
 	<patterns>*</patterns>
 	<directories/>

@@ -1,0 +1,67 @@
+# Chili Tradutor Go - 2.1.31-20261203
+# Copyright (C) 2019-2026 Vilmar Catafesta <vcatafesta@gmail.com>
+# This file is distributed under the same license as the voidbr-umbriel-tweaks package.
+msgid ""
+msgstr ""
+"Project-Id-Version: voidbr-umbriel-tweaks\n"
+"POT-Creation-Date: 2026-12-11 16:55-0400\n"
+"PO-Revision-Date: 2026-12-11 16:55-0400\n"
+"Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
+"Language-Team: ko <https://github.com/chililinux/chili-tradutor-go>\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:159
+msgid "Diminuir a fonte (Ctrl -)"
+msgstr "글꼴 작게 (Ctrl -)"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:160
+msgid "Tamanho normal (Ctrl 0)"
+msgstr "기본 크기 (Ctrl 0)"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:161
+msgid "Aumentar a fonte (Ctrl +)"
+msgstr "글꼴 크게 (Ctrl +)"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:169
+msgid "ℹ️ Sobre / Créditos"
+msgstr "ℹ️ 정보 / 만든 사람"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:195
+msgid "Idioma, teclado e fuso horário do sistema"
+msgstr "시스템 언어, 키보드, 시간대"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:206
+msgid "🌐 Idioma e região"
+msgstr "🌐 언어 및 지역"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:211
+#, python-format
+msgid "aba %s desligada: falta o pacote %s"
+msgstr "탭 %s 꺼짐: %s 패키지가 없습니다"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:214
+#, python-format
+msgid "aba %s desligada: %s"
+msgstr "탭 %s 꺼짐: %s"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:222
+msgid "Nenhuma aba disponível: instale o voidbr-utils."
+msgstr "사용할 수 있는 탭이 없습니다: voidbr-utils를 설치하세요."
+
+#: usr/local/bin/voidbr-umbriel-tweaks:267
+msgid ""
+"Ajustes do VoidBR no Umbriel:\n"
+"idioma, teclado e fuso horário\n"
+"do sistema."
+msgstr ""
+"Umbriel용 VoidBR 설정:\n"
+"시스템 언어, 키보드,\n"
+"시간대."
+
+#: usr/local/bin/voidbr-umbriel-tweaks:296
+msgid "Uso: voidbr-umbriel-tweaks [--aba regiao]"
+msgstr "사용법: voidbr-umbriel-tweaks [--aba regiao]"

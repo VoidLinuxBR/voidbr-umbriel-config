@@ -21,6 +21,7 @@ files = []
 show_cheatsheet = false
 
 autostart = [
+    "/usr/local/bin/voidbr-session-keyboard -q umbriel",  # Teclado do sistema (/etc/rc.conf) em voidbr-keyboard.toml
     "xdg-user-dirs-update",                           # Criação e registro das pastas de usuário (Downloads, Documentos, etc.)
     "noctalia",                                       # Desktop shell (barra, notificações, painéis, wallpaper)
     "pipewire",                                       # Servidor de áudio e multimídia
@@ -61,14 +62,14 @@ hide_when_single = true
 
 # ==============================================================================
 # Dispositivos de Entrada (Teclado e Mouse)
-# Configuração híbrida: suporta ABNT2 (br) e US-Internacional.
-# Pressione Alt + Shift para alternar rapidamente entre os dois layouts.
+# O layout do teclado vem do sistema (/etc/rc.conf): o voidbr-session-keyboard
+# grava o voidbr-keyboard.toml (incluído no fim deste arquivo) a cada login.
+# Para trocar: aba Idioma e região do VoidBR Umbriel Tweaks, ou
+# sudo voidbr-keyboard <KEYMAP>. Não ponha layout/variant/model/options aqui:
+# no Umbriel este arquivo ganha do incluído e o teclado do sistema seria ignorado.
 # ==============================================================================
 [input.keyboard]
 numlock_toggle = true
-layout = "br"
-variant = ""
-options = "grp:alt_shift_toggle"
 
 [input.cursor]
 theme = "Bibata-Modern-Ice"
@@ -268,6 +269,7 @@ action = "overview-open"
 
 [include.optional]
 files = [
+    "voidbr-keyboard.toml",
     "noctalia.toml",
     "/usr/share/umbriel/effects/cursor/trail/effect.toml",
     "/usr/share/umbriel/effects/border/pulse/effect.toml"

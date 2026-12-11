@@ -7,7 +7,8 @@ import gi
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk, Gdk
 
-APPNAME = "umbriel-cheatsheet"
+# domínio gettext = nome do programa (padrão do VoidBR)
+APPNAME = "voidbr-umbriel-shortcuts"
 LOCALEDIR = "/usr/share/locale"
 
 gettext.bindtextdomain(APPNAME, LOCALEDIR)
@@ -47,12 +48,12 @@ SHORTCUTS = [
         ("Mod + Shift + .", _("Tirar a janela da aba, para a direita")),
         ("Mod + Ctrl + ,", _("Puxar a janela da esquerda para esta coluna")),
         ("Mod + Ctrl + .", _("Puxar a janela da direita para esta coluna")),
-        ("Rolar sobre as abas", _("Alternar entre as abas")),
-        ("Clique do meio na aba", _("Fechar a aba")),
+        (_("Rolar sobre as abas"), _("Alternar entre as abas")),
+        (_("Clique do meio na aba"), _("Fechar a aba")),
     ]),
     (_("Janelas"), [
         ("Mod + Ctrl + F", _("Alternar maximização da janela")),
-        ("Mod + duplo clique direito", _("Alternar maximização da janela")),
+        ("Mod + " + _("duplo clique direito"), _("Alternar maximização da janela")),
         ("Mod + F", _("Alternar tela cheia")),
         ("Mod + M", _("Maximizar a janela até as bordas")),
         ("Mod + P", _("Fixar ou desafixar a janela")),
@@ -76,7 +77,7 @@ SHORTCUTS = [
     (_("Sistema"), [
         ("Mod + Escape", _("Encerrar a sessão")),
         ("Mod + Shift + Escape", _("Ativar ou desativar a inibição de atalhos")),
-        ("Mod + ? ou /", _("Mostrar ou ocultar este guia de atalhos")),
+        (_("Mod + ? ou /"), _("Mostrar ou ocultar este guia de atalhos")),
     ]),
 ]
 

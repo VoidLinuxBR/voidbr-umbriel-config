@@ -2,7 +2,10 @@
 vt = 7
 
 [general]
-source_profile = false
+# true: o greetd lê o /etc/profile, que carrega o /etc/locale.conf
+# (/etc/profile.d/locale.sh); sem isso o greeter e a sessão ficam sem
+# idioma, porque o serviço do greetd no Void não define o LANG
+source_profile = true
 
 [default_session]
 command = "/usr/bin/noctalia-greeter-session"
