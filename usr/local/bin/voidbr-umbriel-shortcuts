@@ -19,6 +19,7 @@ SHORTCUTS = [
     (_("Aplicativos"), [
         ("Mod", _("Abrir o lançador de aplicativos do Noctalia")),
         ("Mod + Return", _("Abrir o terminal foot")),
+        ("Mod + Shift + F1", _("Abrir o VoidBR Umbriel Tweaks")),
         ("Print", _("Capturar a tela")),
         ("Shift + Print", _("Capturar a tela inteira")),
     ]),

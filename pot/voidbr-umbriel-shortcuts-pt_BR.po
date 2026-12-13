@@ -4,8 +4,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: voidbr-umbriel-shortcuts\n"
-"POT-Creation-Date: 2026-12-11 16:55-0400\n"
-"PO-Revision-Date: 2026-12-11 16:55-0400\n"
+"POT-Creation-Date: 2026-12-13 16:16-0400\n"
+"PO-Revision-Date: 2026-12-13 16:16-0400\n"
 "Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
 "Language-Team: pt_BR <https://github.com/chililinux/chili-tradutor-go>\n"
 "Language: pt_BR\n"
@@ -27,225 +27,229 @@ msgid "Abrir o terminal foot"
 msgstr "Abrir o terminal foot"
 
 #: usr/local/bin/voidbr-umbriel-shortcuts:22
+msgid "Abrir o VoidBR Umbriel Tweaks"
+msgstr "Abrir o VoidBR Umbriel Tweaks"
+
+#: usr/local/bin/voidbr-umbriel-shortcuts:23
 msgid "Capturar a tela"
 msgstr "Capturar a tela"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:23
+#: usr/local/bin/voidbr-umbriel-shortcuts:24
 msgid "Capturar a tela inteira"
 msgstr "Capturar a tela inteira"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:25
+#: usr/local/bin/voidbr-umbriel-shortcuts:26
 msgid "Foco"
 msgstr "Foco"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:26
+#: usr/local/bin/voidbr-umbriel-shortcuts:27
 msgid "Mover o foco para baixo"
 msgstr "Mover o foco para baixo"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:27
+#: usr/local/bin/voidbr-umbriel-shortcuts:28
 msgid "Focar a próxima janela"
 msgstr "Focar a próxima janela"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:28
+#: usr/local/bin/voidbr-umbriel-shortcuts:29
 msgid "Mover o foco para a esquerda"
 msgstr "Mover o foco para a esquerda"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:29
+#: usr/local/bin/voidbr-umbriel-shortcuts:30
 msgid "Mover o foco para cima"
 msgstr "Mover o foco para cima"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:30
+#: usr/local/bin/voidbr-umbriel-shortcuts:31
 msgid "Mover o foco para a direita"
 msgstr "Mover o foco para a direita"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:31
+#: usr/local/bin/voidbr-umbriel-shortcuts:32
 msgid "Alternar o foco entre janelas flutuantes"
 msgstr "Alternar o foco entre janelas flutuantes"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:33
+#: usr/local/bin/voidbr-umbriel-shortcuts:34
 msgid "Mover e redimensionar"
 msgstr "Mover e redimensionar"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:34
+#: usr/local/bin/voidbr-umbriel-shortcuts:35
 msgid "Alternar a extensão principal da coluna"
 msgstr "Alternar a extensão principal da coluna"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:35
+#: usr/local/bin/voidbr-umbriel-shortcuts:36
 msgid "Mover a janela para baixo"
 msgstr "Mover a janela para baixo"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:36
+#: usr/local/bin/voidbr-umbriel-shortcuts:37
 msgid "Mover a coluna para a esquerda"
 msgstr "Mover a coluna para a esquerda"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:37
+#: usr/local/bin/voidbr-umbriel-shortcuts:38
 msgid "Alternar a extensão principal da coluna (inverso)"
 msgstr "Alternar a extensão principal da coluna (inverso)"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:38
+#: usr/local/bin/voidbr-umbriel-shortcuts:39
 msgid "Mover a coluna para a direita"
 msgstr "Mover a coluna para a direita"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:39
+#: usr/local/bin/voidbr-umbriel-shortcuts:40
 msgid "Mover a janela para cima"
 msgstr "Mover a janela para cima"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:41
+#: usr/local/bin/voidbr-umbriel-shortcuts:42
 msgid "Abas"
 msgstr "Abas"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:42
+#: usr/local/bin/voidbr-umbriel-shortcuts:43
 msgid "Alternar a coluna entre abas e empilhamento"
 msgstr "Alternar a coluna entre abas e empilhamento"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:43
+#: usr/local/bin/voidbr-umbriel-shortcuts:44
 msgid "Focar a aba anterior"
 msgstr "Focar a aba anterior"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:44
+#: usr/local/bin/voidbr-umbriel-shortcuts:45
 msgid "Focar a próxima aba"
 msgstr "Focar a próxima aba"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:45
+#: usr/local/bin/voidbr-umbriel-shortcuts:46
 msgid "Juntar a janela à coluna da esquerda (vira aba)"
 msgstr "Juntar a janela à coluna da esquerda (vira aba)"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:46
+#: usr/local/bin/voidbr-umbriel-shortcuts:47
 msgid "Juntar a janela à coluna da direita (vira aba)"
 msgstr "Juntar a janela à coluna da direita (vira aba)"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:47
+#: usr/local/bin/voidbr-umbriel-shortcuts:48
 msgid "Tirar a janela da aba, para a esquerda"
 msgstr "Tirar a janela da aba, para a esquerda"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:48
+#: usr/local/bin/voidbr-umbriel-shortcuts:49
 msgid "Tirar a janela da aba, para a direita"
 msgstr "Tirar a janela da aba, para a direita"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:49
+#: usr/local/bin/voidbr-umbriel-shortcuts:50
 msgid "Puxar a janela da esquerda para esta coluna"
 msgstr "Puxar a janela da esquerda para esta coluna"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:50
+#: usr/local/bin/voidbr-umbriel-shortcuts:51
 msgid "Puxar a janela da direita para esta coluna"
 msgstr "Puxar a janela da direita para esta coluna"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:51
+#: usr/local/bin/voidbr-umbriel-shortcuts:52
 msgid "Rolar sobre as abas"
 msgstr "Rolar sobre as abas"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:51
+#: usr/local/bin/voidbr-umbriel-shortcuts:52
 msgid "Alternar entre as abas"
 msgstr "Alternar entre as abas"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:52
+#: usr/local/bin/voidbr-umbriel-shortcuts:53
 msgid "Clique do meio na aba"
 msgstr "Clique do meio na aba"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:52
+#: usr/local/bin/voidbr-umbriel-shortcuts:53
 msgid "Fechar a aba"
 msgstr "Fechar a aba"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:54
+#: usr/local/bin/voidbr-umbriel-shortcuts:55
 msgid "Janelas"
 msgstr "Janelas"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:55 usr/local/bin/voidbr-umbriel-shortcuts:56
+#: usr/local/bin/voidbr-umbriel-shortcuts:56 usr/local/bin/voidbr-umbriel-shortcuts:57
 msgid "Alternar maximização da janela"
 msgstr "Alternar maximização da janela"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:56
+#: usr/local/bin/voidbr-umbriel-shortcuts:57
 msgid "duplo clique direito"
 msgstr "duplo clique direito"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:57
+#: usr/local/bin/voidbr-umbriel-shortcuts:58
 msgid "Alternar tela cheia"
 msgstr "Alternar tela cheia"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:58
+#: usr/local/bin/voidbr-umbriel-shortcuts:59
 msgid "Maximizar a janela até as bordas"
 msgstr "Maximizar a janela até as bordas"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:59
+#: usr/local/bin/voidbr-umbriel-shortcuts:60
 msgid "Fixar ou desafixar a janela"
 msgstr "Fixar ou desafixar a janela"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:60
+#: usr/local/bin/voidbr-umbriel-shortcuts:61
 msgid "Fechar a janela"
 msgstr "Fechar a janela"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:61
+#: usr/local/bin/voidbr-umbriel-shortcuts:62
 msgid "Alternar janela flutuante"
 msgstr "Alternar janela flutuante"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:62
+#: usr/local/bin/voidbr-umbriel-shortcuts:63
 msgid "Alternar todas as janelas para flutuante"
 msgstr "Alternar todas as janelas para flutuante"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:64
+#: usr/local/bin/voidbr-umbriel-shortcuts:65
 msgid "Área temporária"
 msgstr "Área temporária"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:65
+#: usr/local/bin/voidbr-umbriel-shortcuts:66
 msgid "Restaurar janela da área temporária"
 msgstr "Restaurar janela da área temporária"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:66
+#: usr/local/bin/voidbr-umbriel-shortcuts:67
 msgid "Mover janela para a área temporária"
 msgstr "Mover janela para a área temporária"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:67
+#: usr/local/bin/voidbr-umbriel-shortcuts:68
 msgid "Mostrar ou ocultar a área temporária"
 msgstr "Mostrar ou ocultar a área temporária"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:68
+#: usr/local/bin/voidbr-umbriel-shortcuts:69
 msgid "Focar a próxima janela da área temporária"
 msgstr "Focar a próxima janela da área temporária"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:70
+#: usr/local/bin/voidbr-umbriel-shortcuts:71
 msgid "Áreas de trabalho"
 msgstr "Áreas de trabalho"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:71
+#: usr/local/bin/voidbr-umbriel-shortcuts:72
 msgid "Alternar para a área de trabalho de 1 a 9"
 msgstr "Alternar para a área de trabalho de 1 a 9"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:72
+#: usr/local/bin/voidbr-umbriel-shortcuts:73
 msgid "Mover janela para a área de trabalho de 1 a 9"
 msgstr "Mover janela para a área de trabalho de 1 a 9"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:74
+#: usr/local/bin/voidbr-umbriel-shortcuts:75
 msgid "Visão geral"
 msgstr "Visão geral"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:75
+#: usr/local/bin/voidbr-umbriel-shortcuts:76
 msgid "Mostrar ou ocultar a visão geral"
 msgstr "Mostrar ou ocultar a visão geral"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:77
+#: usr/local/bin/voidbr-umbriel-shortcuts:78
 msgid "Sistema"
 msgstr "Sistema"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:78
+#: usr/local/bin/voidbr-umbriel-shortcuts:79
 msgid "Encerrar a sessão"
 msgstr "Encerrar a sessão"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:79
+#: usr/local/bin/voidbr-umbriel-shortcuts:80
 msgid "Ativar ou desativar a inibição de atalhos"
 msgstr "Ativar ou desativar a inibição de atalhos"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:80
+#: usr/local/bin/voidbr-umbriel-shortcuts:81
 msgid "Mod + ? ou /"
 msgstr "Mod + ? ou /"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:80
+#: usr/local/bin/voidbr-umbriel-shortcuts:81
 msgid "Mostrar ou ocultar este guia de atalhos"
 msgstr "Mostrar ou ocultar este guia de atalhos"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:145 usr/local/bin/voidbr-umbriel-shortcuts:159
+#: usr/local/bin/voidbr-umbriel-shortcuts:146 usr/local/bin/voidbr-umbriel-shortcuts:160
 msgid "Atalhos do Umbriel"
 msgstr "Atalhos do Umbriel"
 
-#: usr/local/bin/voidbr-umbriel-shortcuts:180
+#: usr/local/bin/voidbr-umbriel-shortcuts:181
 msgid "Mod = Super · pressione qualquer tecla para fechar"
 msgstr "Mod = Super · pressione qualquer tecla para fechar"

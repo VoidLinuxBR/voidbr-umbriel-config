@@ -3,7 +3,7 @@
 #
 #   voidbr-umbriel-tweaks
 #   Created: sex 11 dez 2026 16:55:08 -04
-#   Altered: sex 11 dez 2026 16:55:08 -04
+#   Altered: dom 13 dez 2026 17:30:00 -04
 #
 #   Copyright (c) 2026, Vilmar Catafesta <vcatafesta@gmail.com>
 #   Copyright (c) 2026, VoidLinuxBR Team
@@ -11,6 +11,12 @@
 #   All rights reserved.
 #
 #   ChangeLog:
+#   - v1.1 (2026-12-13): No modelo dos outros voidbr-*-tweaks: abas 🧱 Layout
+#     (modo e espaço entre janelas) e 🪟 Janelas (borda, cantos, barra de título,
+#     animações), além da 🌐 Idioma e região; botões "↩️ Padrão VoidBR" (volta o
+#     config.toml e o noctalia.toml do skel, com cópia *.bak-voidbr), "🔵 Padrão
+#     Umbriel" e "✅ Aplicar". Grava só ~/.config/umbriel/voidbr-tweaks.toml,
+#     incluído pelo config.toml; confere com "umbriel config validate".
 #   - v1.0 (2026-12-11): Versão inicial — GTK4 + PyGObject, no modelo dos
 #     outros voidbr-*-tweaks. Só a aba "🌐 Idioma e região" (voidbr-utils:
 #     /usr/lib/voidbr/voidbr_regiao_aba.py): o resto (barra, aparência,
@@ -39,15 +45,12 @@
 #   THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ##############################################################################
 """
-VoidBR Umbriel Tweaks - ajustes do VoidBR no Umbriel: idioma, teclado e fuso
-horário do sistema, sem abrir arquivo de configuração. O resto (barra,
-aparência, papel de parede, tela de login) fica no Settings do Noctalia.
+VoidBR Umbriel Tweaks - ajustes do VoidBR no Umbriel: layout e janelas, e
+idioma, teclado e fuso horário do sistema, sem abrir arquivo de configuração. A
+barra, o papel de parede e a tela de login ficam no Settings do Noctalia.
 
-Requer: PyGObject (GTK4).
-    sudo xbps-install -S python3-gobject gtk4
-
-A aba vem do módulo compartilhado com os outros voidbr-*-tweaks:
-    /usr/lib/voidbr/voidbr_regiao_aba.py   (voidbr-utils)
+Requer: PyGObject (GTK4). A aba "Idioma e região" vem de /usr/lib/voidbr
+(voidbr-utils).
 
 O app só guarda a fonte dele mesmo em ~/.config/voidbr/umbriel-tweaks.json.
 """
@@ -56,12 +59,15 @@ import gettext
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
+import tomllib
 
 import gi
 
 gi.require_version("Gtk", "4.0")
-from gi.repository import Gtk, Gio  # noqa: E402
+from gi.repository import Gtk, Gio, GLib  # noqa: E402
 
 # Tradução (gettext): textos em pt_BR, traduzidos por
 # /usr/share/locale/<idioma>/LC_MESSAGES/voidbr-umbriel-tweaks.mo
@@ -69,7 +75,7 @@ gettext.bindtextdomain("voidbr-umbriel-tweaks", "/usr/share/locale")
 gettext.textdomain("voidbr-umbriel-tweaks")
 _ = gettext.gettext
 
-VERSAO = "1.0"
+VERSAO = "1.1"
 APP_ID = "org.voidbr.UmbrielTweaks"
 MODULOS = "/usr/lib/voidbr"
 
@@ -78,11 +84,20 @@ CONFIG = os.environ.get("XDG_CONFIG_HOME") or os.path.join(HOME, ".config")
 PREFS_APP = os.path.join(CONFIG, "voidbr", "umbriel-tweaks.json")
 ESCALA_MIN, ESCALA_MAX = 0.7, 2.0
 
-# o mesmo visual (Tokyo Night) dos outros voidbr-*-tweaks
+
+LAYOUTS = [("scrolling", _("Rolagem (colunas lado a lado)")),
+           ("dwindle", _("Espiral (divide a tela ao meio)")),
+           ("master", _("Mestre (uma principal e uma pilha)")),
+           ("stacking", _("Flutuante (janelas soltas)"))]
+TITULOS = [("off", _("Sem barra de título")),
+           ("negotiated", _("Só quando o app pedir")),
+           ("on", _("Mostrar"))]
+LADOS = [("right", _("➡️ Direita")), ("left", _("⬅️ Esquerda"))]
+
 CSS = """
 window { background-color: #1e1f29; }
 label { color: #f1f1f1; }
-.titulo-app { font-size: 20px; font-weight: 800; color: #9ece6a; }
+.titulo-app { font-size: 20px; font-weight: 800; color: #7dd3fc; }
 .subtitulo { color: #a9b1d6; font-size: 12px; }
 .rotulo-campo { font-weight: bold; }
 .dica { color: #8a8fa8; font-size: 11px; }
@@ -92,6 +107,9 @@ label { color: #f1f1f1; }
     font-weight: bold; border-radius: 10px; padding: 10px 14px; }
 .conteudo button.botao-verde:hover, .botao-verde:hover { background: #34d399; }
 .conteudo button.botao-verde:disabled, .botao-verde:disabled { background: #2a4a3f; color: #8a8fa8; }
+.conteudo button.botao-laranja, .botao-laranja { background: linear-gradient(180deg, #fbbf24, #d97706); color: white;
+    font-weight: bold; border-radius: 10px; padding: 10px 14px; }
+.conteudo button.botao-laranja:hover, .botao-laranja:hover { background: #fbbf24; }
 .conteudo button.botao-azul, .botao-azul { background: linear-gradient(180deg, #60a5fa, #2563eb); color: white;
     font-weight: bold; border-radius: 10px; padding: 10px 14px; }
 .conteudo button.botao-azul:hover, .botao-azul:hover { background: #60a5fa; }
@@ -110,9 +128,12 @@ notebook > header tab:checked label { color: #ffffff; }
 popover contents, popover arrow { background-color: #2a2b3a; }
 window.dialog button, window.messagedialog button { background: #3b3d52; border: 1px solid #4b4e66; }
 window.dialog button label, window.messagedialog button label { color: #f1f1f1; }
-window.dialog button:hover, window.messagedialog button:hover { background: #4b4e66; }
 """
 
+
+# ---------------------------------------------------------------------------
+#   preferências do próprio app
+# ---------------------------------------------------------------------------
 
 def ler_prefs_app():
     try:
@@ -132,10 +153,154 @@ def gravar_prefs_app(**valores):
         f.write("\n")
 
 
+# ---------------------------------------------------------------------------
+#   configuração do Umbriel: o app grava só ~/.config/umbriel/voidbr-tweaks.toml,
+#   incluído pelo config.toml ([include.optional]); o Umbriel recarrega sozinho
+# ---------------------------------------------------------------------------
+
+PASTA_UMBRIEL = os.path.join(CONFIG, "umbriel")
+CONFIG_UMBRIEL = os.path.join(PASTA_UMBRIEL, "config.toml")
+ARQ_TWEAKS = os.path.join(PASTA_UMBRIEL, "voidbr-tweaks.toml")
+SKEL_UMBRIEL = "/etc/skel/.config/umbriel"
+ARQS_SKEL = ("config.toml", "noctalia.toml")  # o que o "Padrão VoidBR" volta do skel
+
+# padrão do Umbriel (docs: layout.md, appearance.md, title-bars.md, animation.md)
+PADRAO_UMBRIEL = {"layout": "scrolling", "gap": 8, "borda": 2, "cantos": 10,
+                  "titulo": "off", "botoes_lado": "right", "animacoes": True}
+
+
+def _ler_toml(caminho):
+    try:
+        with open(caminho, "rb") as f:
+            return tomllib.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def valores_atuais():
+    t = _ler_toml(ARQ_TWEAKS)
+    lay, apa, anim = t.get("layout", {}), t.get("appearance", {}), t.get("animation", {})
+    barra = apa.get("title_bar", {})
+    p = PADRAO_UMBRIEL
+    return {"layout": lay.get("mode", p["layout"]), "gap": int(lay.get("gap", p["gap"])),
+            "borda": int(apa.get("border_width", p["borda"])),
+            "cantos": int(apa.get("corner_radius", p["cantos"])),
+            "titulo": barra.get("mode", p["titulo"]),
+            "botoes_lado": barra.get("button_position", p["botoes_lado"]),
+            "animacoes": bool(anim.get("enabled", p["animacoes"])),
+            "restaurar_skel": False}
+
+
+def valores_umbriel():
+    return dict(PADRAO_UMBRIEL, restaurar_skel=False)
+
+
+def valores_voidbr():
+    """Padrão VoidBR: o config.toml e o noctalia.toml do skel, sem ajustes por cima."""
+    return dict(PADRAO_UMBRIEL, restaurar_skel=True)
+
+
+def _garantir_include():
+    """Põe o voidbr-tweaks.toml no [include.optional] do config.toml, se faltar."""
+    try:
+        with open(CONFIG_UMBRIEL, encoding="utf-8") as f:
+            texto = f.read()
+    except OSError:
+        return
+    if "voidbr-tweaks.toml" in texto:
+        return
+    m = re.search(r"^\[include\.optional\]\s*\nfiles\s*=\s*\[", texto, re.M)
+    if m:
+        texto = texto[:m.end()] + '\n    "voidbr-tweaks.toml",' + texto[m.end():]
+    else:
+        texto += '\n[include.optional]\nfiles = ["voidbr-tweaks.toml"]\n'
+    with open(CONFIG_UMBRIEL, "w", encoding="utf-8") as f:
+        f.write(texto)
+
+
+def _toml(v):
+    p, linhas = PADRAO_UMBRIEL, []
+    lay = [f'mode = "{v["layout"]}"'] if v["layout"] != p["layout"] else []
+    lay += [f'gap = {v["gap"]}'] if v["gap"] != p["gap"] else []
+    apa = [f'border_width = {v["borda"]}'] if v["borda"] != p["borda"] else []
+    apa += [f'corner_radius = {v["cantos"]}'] if v["cantos"] != p["cantos"] else []
+    barra = [f'mode = "{v["titulo"]}"'] if v["titulo"] != p["titulo"] else []
+    barra += ([f'button_position = "{v["botoes_lado"]}"']
+              if v["botoes_lado"] != p["botoes_lado"] else [])
+    anim = ["enabled = false"] if not v["animacoes"] else []
+    for nome, itens in (("layout", lay), ("appearance", apa),
+                        ("appearance.title_bar", barra), ("animation", anim)):
+        if itens:
+            linhas += [f"[{nome}]", *itens, ""]
+    return linhas
+
+
+def aplicar(v, antes):
+    """Grava só o que mudou. Devolve (feito, erros)."""
+    feito, erros = [], []
+    if v.get("restaurar_skel"):
+        try:
+            for nome in ARQS_SKEL:
+                origem, destino = os.path.join(SKEL_UMBRIEL, nome), os.path.join(PASTA_UMBRIEL, nome)
+                if os.path.exists(origem):
+                    if os.path.exists(destino):
+                        shutil.copy2(destino, destino + ".bak-voidbr")
+                    shutil.copy2(origem, destino)
+            feito.append(_("config.toml e noctalia.toml do VoidBR (cópia em *.bak-voidbr)"))
+        except OSError as e:
+            erros.append(f"skel: {e}")
+    chaves = [k for k in PADRAO_UMBRIEL if v.get(k) != antes.get(k)]
+    if not chaves and not v.get("restaurar_skel"):
+        return feito, erros
+    linhas = _toml(v)
+    try:
+        os.makedirs(PASTA_UMBRIEL, exist_ok=True)
+        anterior = None
+        if os.path.exists(ARQ_TWEAKS):
+            with open(ARQ_TWEAKS, encoding="utf-8") as f:
+                anterior = f.read()
+        if linhas:
+            with open(ARQ_TWEAKS + ".voidbr", "w", encoding="utf-8") as f:
+                f.write(_("# Gerado pelo VoidBR Umbriel Tweaks. Não edite: use o app.\n") + "\n"
+                        + "\n".join(linhas))
+            os.replace(ARQ_TWEAKS + ".voidbr", ARQ_TWEAKS)
+        elif os.path.exists(ARQ_TWEAKS):
+            os.remove(ARQ_TWEAKS)
+        _garantir_include()
+        if shutil.which("umbriel"):
+            p = subprocess.run(["umbriel", "config", "validate"], capture_output=True,
+                               text=True, timeout=30)
+            if p.returncode != 0:  # volta como estava: config com erro não carrega
+                if anterior is None:
+                    os.remove(ARQ_TWEAKS)
+                else:
+                    with open(ARQ_TWEAKS, "w", encoding="utf-8") as f:
+                        f.write(anterior)
+                raise RuntimeError((p.stderr or p.stdout).strip())
+        nomes = {"layout": _("layout"), "gap": _("espaço entre janelas"),
+                 "borda": _("borda"), "cantos": _("cantos"), "titulo": _("barra de título"),
+                 "botoes_lado": _("lado dos botões"), "animacoes": _("animações")}
+        feito += [nomes[k] for k in chaves]
+    except (OSError, RuntimeError, subprocess.TimeoutExpired) as e:
+        erros.append(str(e))
+    return feito, erros
+
+
+def _escolha(dd, opcoes, valor):
+    for i, (v, _r) in enumerate(opcoes):
+        if v == valor:
+            dd.set_selected(i)
+            return
+
+
+# ---------------------------------------------------------------------------
+#   janela
+# ---------------------------------------------------------------------------
+
 class JanelaTweaks(Gtk.ApplicationWindow):
     def __init__(self, app, aba_inicial=None):
         super().__init__(application=app, title="VoidBR Umbriel Tweaks")
-        self.set_default_size(720, 660)
+        self.set_default_size(740, 680)
 
         prov = Gtk.CssProvider()
         prov.load_from_data(CSS.encode("utf-8"))
@@ -192,7 +357,7 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         titulo = Gtk.Label(label="🛠️ VoidBR Umbriel Tweaks", xalign=0)
         titulo.add_css_class("titulo-app")
         caixa.append(titulo)
-        sub = Gtk.Label(label=_("Idioma, teclado e fuso horário do sistema"), xalign=0)
+        sub = Gtk.Label(label=_("Layout, janelas, idioma e região"), xalign=0)
         sub.add_css_class("subtitulo")
         caixa.append(sub)
 
@@ -200,37 +365,207 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         self.abas.set_vexpand(True)
         self.abas.set_scrollable(True)
         self.indice_aba = {}
-        sys.path.insert(0, MODULOS)
-        # cada aba vem de um pacote; sem ele, a aba não aparece
-        for chave, modulo, rotulo, pacote in (
-                ("regiao", "voidbr_regiao_aba", _("🌐 Idioma e região"), "voidbr-utils"),):
-            try:
-                mod = __import__(modulo)
-                pagina = mod.criar_aba(self)
-            except ImportError:
-                print(_("aba %s desligada: falta o pacote %s") % (rotulo, pacote), file=sys.stderr)
-                continue
-            except Exception as erro:  # noqa: BLE001 - erro numa aba não derruba o app
-                print(_("aba %s desligada: %s") % (rotulo, erro), file=sys.stderr)
-                continue
+        for chave, rotulo, fabrica in (("layout", _("🧱 Layout"), self._aba_layout),
+                                       ("janelas", _("🪟 Janelas"), self._aba_janelas)):
             rolagem = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER)
-            rolagem.set_child(pagina)
+            rolagem.set_child(fabrica())
             self.indice_aba[chave] = self.abas.append_page(rolagem, Gtk.Label(label=rotulo))
-        if self.indice_aba:
-            caixa.append(self.abas)
-        else:
-            aviso = Gtk.Label(label=_("Nenhuma aba disponível: instale o voidbr-utils."),
-                              xalign=0, wrap=True, vexpand=True,
-                              valign=Gtk.Align.START)
-            aviso.add_css_class("aviso")
-            caixa.append(aviso)
 
+        sys.path.insert(0, MODULOS)
+        # aba "Idioma e região": vem do voidbr-utils; cada parte tem o próprio botão
+        try:
+            import voidbr_regiao_aba
+            rolagem = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER)
+            rolagem.set_child(voidbr_regiao_aba.criar_aba(self))
+            self.indice_aba["regiao"] = self.abas.append_page(
+                rolagem, Gtk.Label(label=_("🌐 Idioma e região")))
+        except ImportError:
+            pass  # sem o voidbr-utils: o app segue sem a aba
+        except Exception as erro:  # noqa: BLE001 - erro na aba não derruba o app
+            print(_("aba Idioma e região desligada: %s") % erro, file=sys.stderr)
+        # sem aba "Tela de login": o Umbriel usa o noctalia-greeter (greetd), não o SDDM
+        self.aba_login = None
+        caixa.append(self.abas)
+
+        st = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        st.add_css_class("caixa-status")
+        self.label_status = Gtk.Label(label="", xalign=0, wrap=True)
+        st.append(self.label_status)
+        caixa.append(st)
+
+        linha = Gtk.Box(spacing=8, halign=Gtk.Align.END)
+        b_umbriel = Gtk.Button(label=_("🔵 Padrão Umbriel"))
+        b_umbriel.add_css_class("botao-azul")
+        b_umbriel.connect("clicked", self.ao_clicar_umbriel)
+        b_voidbr = Gtk.Button(label=_("↩️ Padrão VoidBR"))
+        b_voidbr.add_css_class("botao-laranja")
+        b_voidbr.connect("clicked", self.ao_clicar_voidbr)
+        self.b_aplicar = Gtk.Button(label=_("✅ Aplicar"))
+        self.b_aplicar.add_css_class("botao-verde")
+        self.b_aplicar.connect("clicked", self.ao_clicar_aplicar)
+        for b in (b_umbriel, b_voidbr, self.b_aplicar):
+            linha.append(b)
+        caixa.append(linha)
+        # na aba "Idioma e região" cada parte tem o próprio botão: a barra daqui some lá
+        try:
+            voidbr_regiao_aba.esconder_na_aba(self.abas, self.indice_aba.get("regiao"), linha)
+        except (NameError, AttributeError):
+            pass  # sem a aba, ou voidbr-utils antigo
+
+        self.recarregar()
         if aba_inicial in self.indice_aba:
             self.abas.set_current_page(self.indice_aba[aba_inicial])
 
-    # usado pelas abas para avisos na janela
+    # ----- blocos de interface -----
+
+    def _grade(self, titulo=None):
+        g = Gtk.Grid(column_spacing=14, row_spacing=10)
+        for lado in ("top", "bottom", "start", "end"):
+            getattr(g, f"set_margin_{lado}")(14)
+        g._linha = 0
+        if titulo:
+            self._secao(g, titulo)
+        return g
+
+    def _secao(self, g, texto):
+        s = Gtk.Label(label=texto, xalign=0)
+        s.add_css_class("secao")
+        g.attach(s, 0, g._linha, 3, 1)
+        g._linha += 1
+
+    def _rotulo(self, g, texto, dica=None):
+        r = Gtk.Label(label=texto, xalign=0, hexpand=True)
+        r.add_css_class("rotulo-campo")
+        g.attach(r, 0, g._linha, 1, 1)
+        if dica:
+            d = Gtk.Label(label=dica, xalign=0, wrap=True)
+            d.add_css_class("dica")
+            g.attach(d, 0, g._linha + 1, 3, 1)
+
+    def _avanca(self, g, dica):
+        g._linha += 2 if dica else 1
+
+    def _chave(self, g, texto, dica=None):
+        self._rotulo(g, texto, dica)
+        sw = Gtk.Switch(halign=Gtk.Align.END, valign=Gtk.Align.CENTER)
+        g.attach(sw, 1, g._linha, 2, 1)
+        self._avanca(g, dica)
+        return sw
+
+    def _lista(self, g, texto, opcoes, dica=None):
+        self._rotulo(g, texto, dica)
+        dd = Gtk.DropDown.new_from_strings([r for _v, r in opcoes])
+        dd._opcoes = list(opcoes)
+        g.attach(dd, 1, g._linha, 2, 1)
+        self._avanca(g, dica)
+        return dd
+
+    def _escala(self, g, texto, minimo, maximo, sufixo="", dica=None):
+        self._rotulo(g, texto, dica)
+        esc = Gtk.Scale.new_with_range(Gtk.Orientation.HORIZONTAL, minimo, maximo, 1)
+        esc.set_size_request(220, -1)
+        esc.set_draw_value(False)
+        val = Gtk.Label(xalign=1, width_chars=6)
+        esc.connect("value-changed", lambda e: val.set_text(f"{int(e.get_value())}{sufixo}"))
+        g.attach(esc, 1, g._linha, 1, 1)
+        g.attach(val, 2, g._linha, 1, 1)
+        self._avanca(g, dica)
+        return esc
+
+    @staticmethod
+    def _valor_dd(dd):
+        i = dd.get_selected()
+        return dd._opcoes[i][0] if 0 <= i < len(dd._opcoes) else None
+
+    # ----- abas -----
+
+    def _aba_layout(self):
+        g = self._grade(_("Layout"))
+        self.w_layout = self._lista(g, _("Modo"), LAYOUTS,
+                                    _("como as janelas novas dividem a área de trabalho"))
+        self.w_gap = self._escala(g, _("Espaço entre janelas"), 0, 32, " px")
+        aviso = Gtk.Label(label=_("A barra, o papel de parede e a tela de login ficam no "
+                                  "Settings do Noctalia."), xalign=0, wrap=True)
+        aviso.add_css_class("dica")
+        g.attach(aviso, 0, g._linha, 3, 1)
+        g._linha += 1
+        return g
+
+    def _aba_janelas(self):
+        g = self._grade(_("Moldura"))
+        self.w_borda = self._escala(g, _("Borda"), 0, 8, " px")
+        self.w_cantos = self._escala(g, _("Cantos arredondados"), 0, 24, " px")
+        self._secao(g, _("Barra de título"))
+        self.w_titulo = self._lista(g, _("Barra de título"), TITULOS)
+        self.w_lado = self._lista(g, _("Lado dos botões"), LADOS)
+        self._secao(g, _("Efeitos"))
+        self.w_animacoes = self._chave(g, _("Animações"))
+        return g
+
+    # ----- valores na tela -----
+
+    def mostrar(self, v):
+        _escolha(self.w_layout, LAYOUTS, v["layout"])
+        self.w_gap.set_value(v["gap"])
+        self.w_borda.set_value(v["borda"])
+        self.w_cantos.set_value(v["cantos"])
+        _escolha(self.w_titulo, TITULOS, v["titulo"])
+        _escolha(self.w_lado, LADOS, v["botoes_lado"])
+        self.w_animacoes.set_active(v["animacoes"])
+        self.restaurar_skel = v.get("restaurar_skel", False)
+
+    def coletar(self):
+        return {
+            "layout": self._valor_dd(self.w_layout),
+            "gap": int(self.w_gap.get_value()),
+            "borda": int(self.w_borda.get_value()),
+            "cantos": int(self.w_cantos.get_value()),
+            "titulo": self._valor_dd(self.w_titulo),
+            "botoes_lado": self._valor_dd(self.w_lado),
+            "animacoes": self.w_animacoes.get_active(),
+            "restaurar_skel": self.restaurar_skel,
+        }
+
+    def recarregar(self):
+        self.restaurar_skel = False
+        self.antes = valores_atuais()
+        self.mostrar(self.antes)
+        self.antes = self.coletar()  # já normalizado como a tela mostra
+        self.status(_("✔ Configurações atuais carregadas."))
+
     def status(self, texto):
-        return False
+        self.label_status.set_text(texto)
+
+    # ----- botões -----
+
+    def ao_clicar_voidbr(self, *_args):
+        self.mostrar(valores_voidbr())
+        self.status(_("↩️ Valores padrão do VoidBR carregados. Ao clicar em ✅ Aplicar, o "
+                      "config.toml e o noctalia.toml voltam aos do VoidBR (os atuais ficam "
+                      "em *.bak-voidbr)."))
+
+    def ao_clicar_umbriel(self, *_args):
+        self.mostrar(valores_umbriel())
+        self.status(_("🔵 Valores padrão do Umbriel carregados. Clique em ✅ Aplicar."))
+
+    def ao_clicar_aplicar(self, *_args):
+        # a tela de login (aba do voidbr-sddm-themes) vai junto no mesmo Aplicar
+        pendente = getattr(self.aba_login, "pendente", None)
+        if pendente is not None and pendente():
+            self.aba_login.aplicar()
+        v = self.coletar()
+        feito, erros = aplicar(v, self.antes)
+        self.antes = dict(v, restaurar_skel=False)
+        self.restaurar_skel = False
+        if erros:
+            self.status("⚠️ " + "; ".join(erros) +
+                        ((_(" — o resto foi aplicado: %s.") % ", ".join(feito)) if feito else ""))
+        elif feito:
+            self.status(_("✅ Aplicado: %s.") % ", ".join(feito))
+        elif not getattr(self.aba_login, "ocupado", False):
+            self.status(_("ℹ️ Nada mudou."))
+
+    # ----- fonte do app -----
 
     def aplicar_fonte(self):
         nome = Gtk.Settings.get_default().props.gtk_font_name or ""
@@ -264,8 +599,8 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         sobre = Gtk.AboutDialog(transient_for=self, modal=True)
         sobre.set_program_name("VoidBR Umbriel Tweaks")
         sobre.set_version(VERSAO)
-        sobre.set_comments(_("Ajustes do VoidBR no Umbriel:\nidioma, teclado e fuso horário\n"
-                             "do sistema."))
+        sobre.set_comments(_("Ajustes do VoidBR no Umbriel:\nlayout, janelas,\n"
+                             "idioma e região."))
         sobre.set_authors(["Vilmar Catafesta <vcatafesta@gmail.com>"])
         sobre.set_copyright("© 2026 Vilmar Catafesta")
         sobre.set_website("https://voidbr.org")
@@ -293,7 +628,7 @@ def main():
         print(f"voidbr-umbriel-tweaks {VERSAO}")
         return 0
     if "--help" in args or "-h" in args:
-        print(_("Uso: voidbr-umbriel-tweaks [--aba regiao]"))
+        print(_("Uso: voidbr-umbriel-tweaks [--aba layout|janelas|regiao]"))
         return 0
     aba = None
     if "--aba" in args:

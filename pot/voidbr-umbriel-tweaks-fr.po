@@ -4,8 +4,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: voidbr-umbriel-tweaks\n"
-"POT-Creation-Date: 2026-12-11 16:55-0400\n"
-"PO-Revision-Date: 2026-12-11 16:55-0400\n"
+"POT-Creation-Date: 2026-12-13 16:16-0400\n"
+"PO-Revision-Date: 2026-12-13 16:16-0400\n"
 "Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
 "Language-Team: fr <https://github.com/chililinux/chili-tradutor-go>\n"
 "Language: fr\n"
@@ -14,54 +14,211 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:159
+#: usr/local/bin/voidbr-umbriel-tweaks:88
+msgid "Rolagem (colunas lado a lado)"
+msgstr "Défilement (colonnes côte à côte)"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:89
+msgid "Espiral (divide a tela ao meio)"
+msgstr "Spirale (divise l'écran en deux)"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:90
+msgid "Mestre (uma principal e uma pilha)"
+msgstr "Maître (une principale et une pile)"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:91
+msgid "Flutuante (janelas soltas)"
+msgstr "Flottant (fenêtres libres)"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:92
+msgid "Sem barra de título"
+msgstr "Sans barre de titre"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:93
+msgid "Só quando o app pedir"
+msgstr "Seulement si l'application le demande"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:94
+msgid "Mostrar"
+msgstr "Afficher"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:95
+msgid "➡️ Direita"
+msgstr "➡️ Droite"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:95
+msgid "⬅️ Esquerda"
+msgstr "⬅️ Gauche"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:249
+msgid "config.toml e noctalia.toml do VoidBR (cópia em *.bak-voidbr)"
+msgstr "config.toml et noctalia.toml de VoidBR (copie dans *.bak-voidbr)"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:264
+msgid "# Gerado pelo VoidBR Umbriel Tweaks. Não edite: use o app.\n"
+msgstr "# Généré par VoidBR Umbriel Tweaks. Ne pas modifier : utilisez l'application.\n"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:280
+msgid "layout"
+msgstr "disposition"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:280
+msgid "espaço entre janelas"
+msgstr "espace entre les fenêtres"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:281
+msgid "borda"
+msgstr "bordure"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:281
+msgid "cantos"
+msgstr "coins"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:281
+msgid "barra de título"
+msgstr "barre de titre"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:282
+msgid "lado dos botões"
+msgstr "côté des boutons"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:282
+msgid "animações"
+msgstr "animations"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:324
 msgid "Diminuir a fonte (Ctrl -)"
 msgstr "Réduire la police (Ctrl -)"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:160
+#: usr/local/bin/voidbr-umbriel-tweaks:325
 msgid "Tamanho normal (Ctrl 0)"
 msgstr "Taille normale (Ctrl 0)"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:161
+#: usr/local/bin/voidbr-umbriel-tweaks:326
 msgid "Aumentar a fonte (Ctrl +)"
 msgstr "Agrandir la police (Ctrl +)"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:169
+#: usr/local/bin/voidbr-umbriel-tweaks:334
 msgid "ℹ️ Sobre / Créditos"
 msgstr "ℹ️ À propos / Crédits"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:195
-msgid "Idioma, teclado e fuso horário do sistema"
-msgstr "Langue, clavier et fuseau horaire du système"
+#: usr/local/bin/voidbr-umbriel-tweaks:360
+msgid "Layout, janelas, idioma e região"
+msgstr "Disposition, fenêtres, langue et région"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:206
+#: usr/local/bin/voidbr-umbriel-tweaks:368
+msgid "🧱 Layout"
+msgstr "🧱 Disposition"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:369
+msgid "🪟 Janelas"
+msgstr "🪟 Fenêtres"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:381
 msgid "🌐 Idioma e região"
 msgstr "🌐 Langue et région"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:211
+#: usr/local/bin/voidbr-umbriel-tweaks:385
 #, python-format
-msgid "aba %s desligada: falta o pacote %s"
-msgstr "onglet %s désactivé : il manque le paquet %s"
+msgid "aba Idioma e região desligada: %s"
+msgstr "onglet Langue et région désactivé : %s"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:214
+#: usr/local/bin/voidbr-umbriel-tweaks:397
+msgid "🔵 Padrão Umbriel"
+msgstr "🔵 Par défaut d'Umbriel"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:400
+msgid "↩️ Padrão VoidBR"
+msgstr "↩️ Par défaut de VoidBR"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:403
+msgid "✅ Aplicar"
+msgstr "✅ Appliquer"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:483
+msgid "Layout"
+msgstr "Disposition"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:484
+msgid "Modo"
+msgstr "Mode"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:485
+msgid "como as janelas novas dividem a área de trabalho"
+msgstr "comment les nouvelles fenêtres se partagent l'espace de travail"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:486
+msgid "Espaço entre janelas"
+msgstr "Espace entre les fenêtres"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:487
+msgid "A barra, o papel de parede e a tela de login ficam no Settings do Noctalia."
+msgstr "La barre, le fond d'écran et l'écran de connexion sont dans les paramètres de Noctalia."
+
+#: usr/local/bin/voidbr-umbriel-tweaks:495
+msgid "Moldura"
+msgstr "Cadre"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:496
+msgid "Borda"
+msgstr "Bordure"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:497
+msgid "Cantos arredondados"
+msgstr "Coins arrondis"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:498 usr/local/bin/voidbr-umbriel-tweaks:499
+msgid "Barra de título"
+msgstr "Barre de titre"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:500
+msgid "Lado dos botões"
+msgstr "Côté des boutons"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:501
+msgid "Efeitos"
+msgstr "Effets"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:502
+msgid "Animações"
+msgstr "Animations"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:534
+msgid "✔ Configurações atuais carregadas."
+msgstr "✔ Réglages actuels chargés."
+
+#: usr/local/bin/voidbr-umbriel-tweaks:543
+msgid "↩️ Valores padrão do VoidBR carregados. Ao clicar em ✅ Aplicar, o config.toml e o noctalia.toml voltam aos do VoidBR (os atuais ficam em *.bak-voidbr)."
+msgstr "↩️ Valeurs par défaut de VoidBR chargées. En cliquant sur ✅ Appliquer, config.toml et noctalia.toml reviennent à ceux de VoidBR (les actuels sont gardés dans *.bak-voidbr)."
+
+#: usr/local/bin/voidbr-umbriel-tweaks:549
+msgid "🔵 Valores padrão do Umbriel carregados. Clique em ✅ Aplicar."
+msgstr "🔵 Valeurs par défaut d'Umbriel chargées. Cliquez sur ✅ Appliquer."
+
+#: usr/local/bin/voidbr-umbriel-tweaks:562
 #, python-format
-msgid "aba %s desligada: %s"
-msgstr "onglet %s désactivé : %s"
+msgid " — o resto foi aplicado: %s."
+msgstr " — le reste a été appliqué : %s."
 
-#: usr/local/bin/voidbr-umbriel-tweaks:222
-msgid "Nenhuma aba disponível: instale o voidbr-utils."
-msgstr "Aucun onglet disponible : installez voidbr-utils."
+#: usr/local/bin/voidbr-umbriel-tweaks:564
+#, python-format
+msgid "✅ Aplicado: %s."
+msgstr "✅ Appliqué : %s."
 
-#: usr/local/bin/voidbr-umbriel-tweaks:267
+#: usr/local/bin/voidbr-umbriel-tweaks:566
+msgid "ℹ️ Nada mudou."
+msgstr "ℹ️ Rien n'a changé."
+
+#: usr/local/bin/voidbr-umbriel-tweaks:602
 msgid ""
 "Ajustes do VoidBR no Umbriel:\n"
-"idioma, teclado e fuso horário\n"
-"do sistema."
+"layout, janelas,\n"
+"idioma e região."
 msgstr ""
 "Réglages de VoidBR pour Umbriel :\n"
-"langue, clavier et fuseau horaire\n"
-"du système."
+"disposition, fenêtres,\n"
+"langue et région."
 
-#: usr/local/bin/voidbr-umbriel-tweaks:296
-msgid "Uso: voidbr-umbriel-tweaks [--aba regiao]"
-msgstr "Usage : voidbr-umbriel-tweaks [--aba regiao]"
+#: usr/local/bin/voidbr-umbriel-tweaks:631
+msgid "Uso: voidbr-umbriel-tweaks [--aba layout|janelas|regiao]"
+msgstr "Usage : voidbr-umbriel-tweaks [--aba layout|janelas|regiao]"
