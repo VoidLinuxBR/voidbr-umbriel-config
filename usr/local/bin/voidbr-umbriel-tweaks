@@ -3,7 +3,7 @@
 #
 #   voidbr-umbriel-tweaks
 #   Created: sex 11 dez 2026 16:55:08 -04
-#   Altered: ter 15 dez 2026 12:54:18 -04
+#   Altered: qua 16 dez 2026 00:22:12 -04
 #
 #   Copyright (c) 2026, Vilmar Catafesta <vcatafesta@gmail.com>
 #   Copyright (c) 2026, VoidLinuxBR Team
@@ -11,6 +11,14 @@
 #   All rights reserved.
 #
 #   ChangeLog:
+#   - v2.0 (2026-12-16): As mesmas abas dos outros voidbr-*-tweaks (dentro do que o
+#     Umbriel e o Noctalia deixam ajustar): 🎨 Aparência (tema escuro, claro ou
+#     automático do Noctalia), 🖼️ Papel de parede (noctalia msg wallpaper-set),
+#     ⌨️ Teclado, mouse e touchpad ([input.keyboard], [input.touchpad] e
+#     [input.mouse]) e 🗂️ Áreas de trabalho ([workspaces]). Janelas: foco segue o
+#     mouse ([input.focus]). Menu: "📝 Editar o config do Umbriel". O Num Lock sai
+#     do config.toml (o padrão do Umbriel já é ligado), senão ele ganha do
+#     voidbr-tweaks.toml e a chave do app não teria efeito.
 #   - v1.2 (2026-12-15): Modo de configuração e perfis (voidbr_modo_ui, do
 #     voidbr-utils): botão "👤 Usuário" (configuração própria: as atualizações
 #     dos pacotes não mexem na pasta; pode restaurar a guardada), botão
@@ -82,7 +90,7 @@ gettext.bindtextdomain("voidbr-umbriel-tweaks", "/usr/share/locale")
 gettext.textdomain("voidbr-umbriel-tweaks")
 _ = gettext.gettext
 
-VERSAO = "1.2"
+VERSAO = "2.0"
 APP_ID = "org.voidbr.UmbrielTweaks"
 MODULOS = "/usr/lib/voidbr"
 
@@ -90,6 +98,12 @@ HOME = os.path.expanduser("~")
 CONFIG = os.environ.get("XDG_CONFIG_HOME") or os.path.join(HOME, ".config")
 PREFS_APP = os.path.join(CONFIG, "voidbr", "umbriel-tweaks.json")
 ESCALA_MIN, ESCALA_MAX = 0.7, 2.0
+ESTADO = os.environ.get("XDG_STATE_HOME") or os.path.join(HOME, ".local", "state")
+NOCTALIA = os.path.join(ESTADO, "noctalia", "settings.toml")
+PAPEL_VOIDBR = "/usr/share/backgrounds/umbriel/voidbr_dandelion.webp"
+PAPEL_PASTAS = ["/usr/share/backgrounds/umbriel", "/usr/share/backgrounds/voidbr",
+                os.path.join(HOME, ".local/share/backgrounds")]
+PAPEL_EXT = (".avif", ".jpg", ".jpeg", ".png", ".webp", ".jxl")
 
 
 LAYOUTS = [("scrolling", _("Rolagem (colunas lado a lado)")),
@@ -100,6 +114,11 @@ TITULOS = [("off", _("Sem barra de título")),
            ("negotiated", _("Só quando o app pedir")),
            ("on", _("Mostrar"))]
 LADOS = [("right", _("➡️ Direita")), ("left", _("⬅️ Esquerda"))]
+TEMAS = [("dark", _("🌙 Escuro")), ("light", _("☀️ Claro")),
+         ("auto", _("🌗 Automático (pela hora do dia)"))]
+FOCOS = [("off", _("Só ao clicar")),
+         ("sloppy", _("Ao passar o mouse sobre a janela")),
+         ("always", _("Sempre a janela sob o mouse"))]
 
 CSS = """
 window { background-color: #1e1f29; }
@@ -173,7 +192,33 @@ ARQS_SKEL = ("config.toml", "noctalia.toml")  # o que o "Padrão VoidBR" volta d
 
 # padrão do Umbriel (docs: layout.md, appearance.md, title-bars.md, animation.md)
 PADRAO_UMBRIEL = {"layout": "scrolling", "gap": 8, "borda": 2, "cantos": 10,
-                  "titulo": "off", "botoes_lado": "right", "animacoes": True}
+                  "titulo": "off", "botoes_lado": "right", "animacoes": True,
+                  # pointer-and-focus.md, input.md (touchpad e mouse: o padrão do
+                  # libinput), workspaces.md
+                  "foco_mouse": "off", "numlock": True, "repeticao": 25, "atraso": 600,
+                  "toque": False, "natural": False, "digitando": True, "velocidade": 0.0,
+                  "natural_mouse": False, "velocidade_mouse": 0.0,
+                  "voltar_area": False, "area_vazia_inicio": False}
+# tema e papel são do Noctalia (settings.toml dele), não do voidbr-tweaks.toml
+PADRAO_NOCTALIA = {"tema": "dark", "papel": PAPEL_VOIDBR}
+
+# chave do app -> (tabela, chave) no TOML do Umbriel
+CAMPOS = {"layout": ("layout", "mode"), "gap": ("layout", "gap"),
+          "borda": ("appearance", "border_width"), "cantos": ("appearance", "corner_radius"),
+          "titulo": ("appearance.title_bar", "mode"),
+          "botoes_lado": ("appearance.title_bar", "button_position"),
+          "animacoes": ("animation", "enabled"),
+          "foco_mouse": ("input.focus", "follows_mouse"),
+          "numlock": ("input.keyboard", "numlock_toggle"),
+          "repeticao": ("input.keyboard", "repeat_rate"),
+          "atraso": ("input.keyboard", "repeat_delay"),
+          "toque": ("input.touchpad", "tap"), "natural": ("input.touchpad", "natural_scroll"),
+          "digitando": ("input.touchpad", "disable_while_typing"),
+          "velocidade": ("input.touchpad", "sensitivity"),
+          "natural_mouse": ("input.mouse", "natural_scroll"),
+          "velocidade_mouse": ("input.mouse", "sensitivity"),
+          "voltar_area": ("workspaces", "back_and_forth"),
+          "area_vazia_inicio": ("workspaces", "empty_above")}
 
 
 def _ler_toml(caminho):
@@ -184,27 +229,180 @@ def _ler_toml(caminho):
         return {}
 
 
+def _pegar(t, tabela, chave):
+    for parte in tabela.split("."):
+        t = t.get(parte, {}) if isinstance(t, dict) else {}
+    return t.get(chave) if isinstance(t, dict) else None
+
+
 def valores_atuais():
     t = _ler_toml(ARQ_TWEAKS)
-    lay, apa, anim = t.get("layout", {}), t.get("appearance", {}), t.get("animation", {})
-    barra = apa.get("title_bar", {})
-    p = PADRAO_UMBRIEL
-    return {"layout": lay.get("mode", p["layout"]), "gap": int(lay.get("gap", p["gap"])),
-            "borda": int(apa.get("border_width", p["borda"])),
-            "cantos": int(apa.get("corner_radius", p["cantos"])),
-            "titulo": barra.get("mode", p["titulo"]),
-            "botoes_lado": barra.get("button_position", p["botoes_lado"]),
-            "animacoes": bool(anim.get("enabled", p["animacoes"])),
-            "restaurar_skel": False}
+    v = {}
+    for k, (tabela, chave) in CAMPOS.items():
+        padrao = PADRAO_UMBRIEL[k]
+        val = _pegar(t, tabela, chave)
+        try:
+            v[k] = padrao if val is None else type(padrao)(val)
+        except (TypeError, ValueError):
+            v[k] = padrao
+    v.update(tema=tema_ler(), papel=papel_ler(), restaurar_skel=False)
+    return v
 
 
 def valores_umbriel():
-    return dict(PADRAO_UMBRIEL, restaurar_skel=False)
+    """Padrão do Umbriel: o tema e o papel do Noctalia ficam como estão."""
+    return dict(PADRAO_UMBRIEL, tema=None, papel=None, restaurar_skel=False)
 
 
 def valores_voidbr():
-    """Padrão VoidBR: o config.toml e o noctalia.toml do skel, sem ajustes por cima."""
-    return dict(PADRAO_UMBRIEL, restaurar_skel=True)
+    """Padrão VoidBR: o config.toml e o noctalia.toml do skel, sem ajustes por cima,
+    com o tema escuro e o papel de parede do VoidBR."""
+    return dict(PADRAO_UMBRIEL, restaurar_skel=True, **PADRAO_NOCTALIA)
+
+
+# ---------------------------------------------------------------------------
+#   Noctalia: tema e papel de parede pelo "noctalia msg" (ele grava o settings.toml
+#   dele); com ele parado, o app mexe direto no settings.toml
+# ---------------------------------------------------------------------------
+
+def _noctalia(*args):
+    if not shutil.which("noctalia"):
+        return None
+    try:
+        p = subprocess.run(["noctalia", "msg", *args], capture_output=True, text=True,
+                           timeout=5)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    return p.stdout.strip() if p.returncode == 0 else None
+
+
+def _estado_ler():
+    try:
+        with open(NOCTALIA, encoding="utf-8") as f:
+            return f.read()
+    except OSError:
+        return ""
+
+
+def _estado_gravar(texto):
+    os.makedirs(os.path.dirname(NOCTALIA), exist_ok=True)
+    with open(NOCTALIA + ".voidbr", "w", encoding="utf-8") as f:
+        f.write(texto)
+    os.replace(NOCTALIA + ".voidbr", NOCTALIA)
+
+
+def _secoes(texto):
+    """[(nome da tabela, início, fim)] de cada tabela do TOML, na ordem do arquivo."""
+    marcas = [(m.group(1).strip(), m.start()) for m in
+              re.finditer(r"^[ \t]*\[\[?([^\]]+)\]\]?[ \t]*$", texto, re.M)]
+    return [(nome, ini, marcas[i + 1][1] if i + 1 < len(marcas) else len(texto))
+            for i, (nome, ini) in enumerate(marcas)]
+
+
+def tema_ler():
+    r = _noctalia("theme-mode-get")
+    if r in ("dark", "light", "auto"):
+        return r
+    t = _ler_toml(NOCTALIA)
+    modo = t.get("theme", {}).get("shell_mode")
+    return modo if modo in ("dark", "light", "auto") else PADRAO_NOCTALIA["tema"]
+
+
+def tema_gravar(modo):
+    if _noctalia("theme-mode-set", modo) is not None:
+        return
+    texto = _estado_ler()
+    for nome, ini, fim in _secoes(texto):
+        if nome == "theme":
+            bloco = texto[ini:fim]
+            if re.search(r"^\s*shell_mode\s*=", bloco, re.M):
+                bloco = re.sub(r'^(\s*shell_mode\s*=\s*).*$', r'\g<1>"%s"' % modo, bloco,
+                               count=1, flags=re.M)
+            else:
+                bloco = re.sub(r"^(\s*\[theme\][^\n]*\n)", r'\g<1>shell_mode = "%s"\n' % modo,
+                               bloco, count=1)
+            _estado_gravar(texto[:ini] + bloco + texto[fim:])
+            return
+    _estado_gravar(texto.rstrip("\n") + '\n\n[theme]\nshell_mode = "%s"\n' % modo)
+
+
+def papel_ler():
+    r = _noctalia("wallpaper-get") or ""
+    for linha in r.splitlines():
+        m = re.search(r"(/\S.*\S)\s*$", linha)
+        if m and os.path.isfile(m.group(1)):
+            return m.group(1)
+    w = _ler_toml(NOCTALIA).get("wallpaper", {})
+    for chave in ("last", "default"):
+        caminho = (w.get(chave) or {}).get("path")
+        if caminho:
+            return caminho
+    return PADRAO_NOCTALIA["papel"]
+
+
+def papel_gravar(caminho):
+    """Todos os monitores; o Noctalia guarda no settings.toml dele."""
+    if _noctalia("wallpaper-set", caminho) is not None:
+        return
+    texto, novo = _estado_ler(), []
+    resto, achou = 0, False
+    for nome, ini, fim in _secoes(texto):
+        if nome in ("wallpaper.default", "wallpaper.last") or nome.startswith("wallpaper.monitors."):
+            bloco = re.sub(r'^(\s*path\s*=\s*).*$', lambda m: m.group(1) + json.dumps(caminho),
+                           texto[ini:fim], flags=re.M)
+            novo += [texto[resto:ini], bloco]
+            resto, achou = fim, True
+    novo.append(texto[resto:])
+    texto = "".join(novo)
+    if not achou:
+        texto = texto.rstrip("\n") + "\n\n[wallpaper.default]\npath = %s\n" % json.dumps(caminho)
+    _estado_gravar(texto)
+
+
+def papeis():
+    lista, vistos = [], set()
+    for pasta in PAPEL_PASTAS:
+        try:
+            nomes = sorted(os.listdir(pasta), key=str.lower)
+        except OSError:
+            continue
+        for nome in nomes:
+            arq = os.path.join(pasta, nome)
+            if not nome.lower().endswith(PAPEL_EXT) or not os.path.isfile(arq):
+                continue
+            real = os.path.realpath(arq)
+            if real not in vistos:
+                vistos.add(real)
+                lista.append((real, _nome_papel(real)))
+    return lista
+
+
+def _nome_papel(caminho):
+    return os.path.splitext(os.path.basename(caminho))[0].replace("_", " ").replace("-", " ")
+
+
+def _tirar_do_config(tabela, chave):
+    """Tira do config.toml uma chave que o app passou a ajustar: no Umbriel o
+    config.toml ganha do voidbr-tweaks.toml incluído, e a chave do app não teria efeito."""
+    texto = _estado_config()
+    if texto is None:
+        return
+    for nome, ini, fim in _secoes(texto):
+        if nome == tabela:
+            bloco = re.sub(r"^[ \t]*%s[ \t]*=.*\n?" % re.escape(chave), "", texto[ini:fim],
+                           flags=re.M)
+            if bloco != texto[ini:fim]:
+                with open(CONFIG_UMBRIEL, "w", encoding="utf-8") as f:
+                    f.write(texto[:ini] + bloco + texto[fim:])
+            return
+
+
+def _estado_config():
+    try:
+        with open(CONFIG_UMBRIEL, encoding="utf-8") as f:
+            return f.read()
+    except OSError:
+        return None
 
 
 def _garantir_include():
@@ -225,20 +423,25 @@ def _garantir_include():
         f.write(texto)
 
 
+def _valor_toml(x):
+    if isinstance(x, bool):
+        return "true" if x else "false"
+    if isinstance(x, float):
+        return "%.1f" % x
+    if isinstance(x, int):
+        return str(x)
+    return json.dumps(x)
+
+
 def _toml(v):
-    p, linhas = PADRAO_UMBRIEL, []
-    lay = [f'mode = "{v["layout"]}"'] if v["layout"] != p["layout"] else []
-    lay += [f'gap = {v["gap"]}'] if v["gap"] != p["gap"] else []
-    apa = [f'border_width = {v["borda"]}'] if v["borda"] != p["borda"] else []
-    apa += [f'corner_radius = {v["cantos"]}'] if v["cantos"] != p["cantos"] else []
-    barra = [f'mode = "{v["titulo"]}"'] if v["titulo"] != p["titulo"] else []
-    barra += ([f'button_position = "{v["botoes_lado"]}"']
-              if v["botoes_lado"] != p["botoes_lado"] else [])
-    anim = ["enabled = false"] if not v["animacoes"] else []
-    for nome, itens in (("layout", lay), ("appearance", apa),
-                        ("appearance.title_bar", barra), ("animation", anim)):
-        if itens:
-            linhas += [f"[{nome}]", *itens, ""]
+    """Só o que difere do padrão do Umbriel, tabela por tabela."""
+    tabelas = {}
+    for k, (tabela, chave) in CAMPOS.items():
+        if v[k] != PADRAO_UMBRIEL[k]:
+            tabelas.setdefault(tabela, []).append(f"{chave} = {_valor_toml(v[k])}")
+    linhas = []
+    for tabela, itens in tabelas.items():
+        linhas += [f"[{tabela}]", *itens, ""]
     return linhas
 
 
@@ -256,6 +459,14 @@ def aplicar(v, antes):
             feito.append(_("config.toml e noctalia.toml do VoidBR (cópia em *.bak-voidbr)"))
         except OSError as e:
             erros.append(f"skel: {e}")
+    for k, nome, funcao in (("tema", _("tema"), tema_gravar),
+                            ("papel", _("papel de parede"), papel_gravar)):
+        if v.get(k) and (v[k] != antes.get(k) or v.get("restaurar_skel")):
+            try:
+                funcao(v[k])
+                feito.append(nome)
+            except OSError as e:
+                erros.append(f"{nome}: {e}")
     chaves = [k for k in PADRAO_UMBRIEL if v.get(k) != antes.get(k)]
     if not chaves and not v.get("restaurar_skel"):
         return feito, erros
@@ -274,6 +485,8 @@ def aplicar(v, antes):
         elif os.path.exists(ARQ_TWEAKS):
             os.remove(ARQ_TWEAKS)
         _garantir_include()
+        if "numlock" in chaves:
+            _tirar_do_config("input.keyboard", "numlock_toggle")
         if shutil.which("umbriel"):
             p = subprocess.run(["umbriel", "config", "validate"], capture_output=True,
                                text=True, timeout=30)
@@ -286,8 +499,14 @@ def aplicar(v, antes):
                 raise RuntimeError((p.stderr or p.stdout).strip())
         nomes = {"layout": _("layout"), "gap": _("espaço entre janelas"),
                  "borda": _("borda"), "cantos": _("cantos"), "titulo": _("barra de título"),
-                 "botoes_lado": _("lado dos botões"), "animacoes": _("animações")}
-        feito += [nomes[k] for k in chaves]
+                 "botoes_lado": _("lado dos botões"), "animacoes": _("animações"),
+                 "foco_mouse": _("foco segue o mouse"), "numlock": _("Num Lock"),
+                 "repeticao": _("teclado"), "atraso": _("teclado"),
+                 "toque": _("touchpad"), "natural": _("touchpad"), "digitando": _("touchpad"),
+                 "velocidade": _("touchpad"), "natural_mouse": _("mouse"),
+                 "velocidade_mouse": _("mouse"), "voltar_area": _("áreas de trabalho"),
+                 "area_vazia_inicio": _("áreas de trabalho")}
+        feito += [n for n in dict.fromkeys(nomes[k] for k in chaves)]
     except (OSError, RuntimeError, subprocess.TimeoutExpired) as e:
         erros.append(str(e))
     return feito, erros
@@ -338,11 +557,13 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         cab.pack_start(fonte)
 
         menu = Gio.Menu()
+        menu.append(_("📝 Editar o config do Umbriel"), "win.editar")
         menu.append(_("ℹ️ Sobre / Créditos"), "win.sobre")
         bmenu = Gtk.MenuButton(icon_name="open-menu-symbolic")
         bmenu.set_menu_model(menu)
         cab.pack_end(bmenu)
         for nome, cb in (("sobre", self.ao_clicar_sobre),
+                         ("editar", self.ao_clicar_editar),
                          ("fonte_mais", lambda *_a: self.mudar_fonte(1)),
                          ("fonte_menos", lambda *_a: self.mudar_fonte(-1)),
                          ("fonte_normal", lambda *_a: self.mudar_fonte(0))):
@@ -364,7 +585,8 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         titulo = Gtk.Label(label="🛠️ VoidBR Umbriel Tweaks", xalign=0)
         titulo.add_css_class("titulo-app")
         caixa.append(titulo)
-        sub = Gtk.Label(label=_("Layout, janelas, idioma e região"), xalign=0)
+        sub = Gtk.Label(label=_("Layout, janelas, aparência, papel de parede, teclado, áreas de "
+                                "trabalho, idioma e região"), xalign=0, wrap=True)
         sub.add_css_class("subtitulo")
         caixa.append(sub)
 
@@ -373,7 +595,12 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         self.abas.set_scrollable(True)
         self.indice_aba = {}
         for chave, rotulo, fabrica in (("layout", _("🧱 Layout"), self._aba_layout),
-                                       ("janelas", _("🪟 Janelas"), self._aba_janelas)):
+                                       ("janelas", _("🪟 Janelas"), self._aba_janelas),
+                                       ("aparencia", _("🎨 Aparência"), self._aba_aparencia),
+                                       ("papel", _("🖼️ Papel de parede"), self._aba_papel),
+                                       ("teclado", _("⌨️ Teclado, mouse e touchpad"),
+                                        self._aba_teclado),
+                                       ("areas", _("🗂️ Áreas de trabalho"), self._aba_areas)):
             rolagem = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER)
             rolagem.set_child(fabrica())
             self.indice_aba[chave] = self.abas.append_page(rolagem, Gtk.Label(label=rotulo))
@@ -502,8 +729,8 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         self.w_layout = self._lista(g, _("Modo"), LAYOUTS,
                                     _("como as janelas novas dividem a área de trabalho"))
         self.w_gap = self._escala(g, _("Espaço entre janelas"), 0, 32, " px")
-        aviso = Gtk.Label(label=_("A barra, o papel de parede e a tela de login ficam no "
-                                  "Settings do Noctalia."), xalign=0, wrap=True)
+        aviso = Gtk.Label(label=_("A barra e a tela de login ficam no Settings do Noctalia."),
+                          xalign=0, wrap=True)
         aviso.add_css_class("dica")
         g.attach(aviso, 0, g._linha, 3, 1)
         g._linha += 1
@@ -518,7 +745,119 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         self.w_lado = self._lista(g, _("Lado dos botões"), LADOS)
         self._secao(g, _("Efeitos"))
         self.w_animacoes = self._chave(g, _("Animações"))
+        self._secao(g, _("Comportamento"))
+        self.w_foco = self._lista(g, _("Foco segue o mouse"), FOCOS,
+                                  _("qual janela recebe o teclado"))
         return g
+
+    def _aviso(self, g, texto):
+        a = Gtk.Label(label=texto, xalign=0, wrap=True)
+        a.add_css_class("aviso")
+        g.attach(a, 0, g._linha, 3, 1)
+        g._linha += 1
+
+    def _aba_aparencia(self):
+        g = self._grade(_("Aparência"))
+        self.w_tema = self._lista(g, _("Tema"), TEMAS,
+                                  _("O Noctalia tira as cores do papel de parede e pinta a "
+                                    "barra, as janelas e os apps GTK e Qt."))
+        return g
+
+    def _aba_papel(self):
+        g = self._grade(_("Papel de parede"))
+        self.op_papel = papeis()
+        self.w_papel = self._lista(g, _("Imagem"), self.op_papel,
+                                   _("Imagens do VoidBR e de ~/.local/share/backgrounds."))
+        self.w_papel.connect("notify::selected", self._ao_escolher_lista)
+        self._rotulo(g, _("Escolhida"))
+        self.l_papel = Gtk.Label(xalign=1, ellipsize=3, hexpand=True)
+        g.attach(self.l_papel, 1, g._linha, 1, 1)
+        b = Gtk.Button(label=_("🖼️ Escolher…"))
+        b.connect("clicked", self.ao_escolher_papel)
+        g.attach(b, 2, g._linha, 1, 1)
+        g._linha += 1
+        self._aviso(g, _("Vale para todos os monitores. As cores do tema acompanham o papel."))
+        return g
+
+    def _aba_teclado(self):
+        g = self._grade(_("Teclado"))
+        self._aviso(g, _("ℹ️ O layout do teclado é o do sistema, o mesmo do terminal e da tela "
+                         "de login: troque na aba 🌐 Idioma e região."))
+        self.w_numlock = self._chave(g, _("Num Lock ligado ao entrar"), _("Vale no próximo login."))
+        self.w_repeticao = self._escala(g, _("Velocidade de repetição"), 10, 60, "/s",
+                                        _("Quantas vezes por segundo a tecla segurada se repete."))
+        self.w_atraso = self._escala(g, _("Espera antes de repetir"), 150, 1000, " ms")
+        self._secao(g, _("Touchpad"))
+        self.w_toque = self._chave(g, _("Toque para clicar"))
+        self.w_natural = self._chave(g, _("Rolagem natural"),
+                                     _("O conteúdo acompanha os dedos, como no celular."))
+        self.w_digitando = self._chave(g, _("Desligar enquanto digita"),
+                                       _("Evita clique sem querer com a palma da mão."))
+        self.w_velocidade = self._escala(g, _("Velocidade do ponteiro"), -10, 10, "",
+                                         _("0 é o padrão."))
+        self._secao(g, _("Mouse"))
+        self.w_natural_mouse = self._chave(g, _("Rolagem natural"))
+        self.w_velocidade_mouse = self._escala(g, _("Velocidade do ponteiro"), -10, 10, "",
+                                               _("0 é o padrão."))
+        return g
+
+    def _aba_areas(self):
+        g = self._grade(_("Áreas de trabalho"))
+        self.w_voltar = self._chave(g, _("Repetir o atalho volta à área anterior"),
+                                    _("Super+N na área em que você já está leva para a de antes."))
+        self.w_vazia = self._chave(g, _("Uma área vazia também no começo"))
+        self._aviso(g, _("No Umbriel as áreas aparecem sozinhas: sempre sobra uma vazia no fim. "
+                         "Super+1…9 vai para a área; Super+Shift+1…9 leva a janela junto."))
+        return g
+
+    def _papel_na_lista(self):
+        """Mostra na lista o papel em uso; se ele não estiver nela, entra no começo."""
+        if not self.papel:
+            return
+        real = os.path.realpath(self.papel)
+        anterior = getattr(self, "_mostrando", False)
+        self._mostrando = True  # mexer na lista muda a seleção: não pode trocar o papel
+        if real not in [v for v, _r in self.op_papel]:
+            nome = os.path.splitext(os.path.basename(real))[0].replace("_", " ").replace("-", " ")
+            self.op_papel.insert(0, (real, nome))
+            self.w_papel._opcoes = list(self.op_papel)
+            self.w_papel.get_model().splice(0, 0, [nome])
+        _escolha(self.w_papel, self.op_papel, real)
+        self._mostrando = anterior
+
+    def _ao_escolher_lista(self, *_args):
+        if getattr(self, "_mostrando", False):
+            return
+        p = self._valor_dd(self.w_papel)
+        if p:
+            self.papel = p
+            self.l_papel.set_text(os.path.basename(p))
+
+    def ao_escolher_papel(self, *_args):
+        dialogo = Gtk.FileDialog(title=_("Escolha o papel de parede"))
+        filtro = Gtk.FileFilter()
+        filtro.set_name(_("Imagens"))
+        for ext in PAPEL_EXT:
+            filtro.add_pattern("*" + ext)
+            filtro.add_pattern("*" + ext.upper())
+        filtros = Gio.ListStore.new(Gtk.FileFilter)
+        filtros.append(filtro)
+        dialogo.set_filters(filtros)
+        pasta = os.path.dirname(self.papel) if self.papel else os.path.dirname(PAPEL_VOIDBR)
+        if os.path.isdir(pasta):
+            dialogo.set_initial_folder(Gio.File.new_for_path(pasta))
+
+        def fim(d, res):
+            try:
+                f = d.open_finish(res)
+            except GLib.Error:
+                return
+            if f and f.get_path():
+                self.papel = f.get_path()
+                self.l_papel.set_text(os.path.basename(self.papel))
+                self._papel_na_lista()
+
+        dialogo.open(self, None, fim)
 
     # ----- valores na tela -----
 
@@ -530,6 +869,24 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         _escolha(self.w_titulo, TITULOS, v["titulo"])
         _escolha(self.w_lado, LADOS, v["botoes_lado"])
         self.w_animacoes.set_active(v["animacoes"])
+        _escolha(self.w_foco, FOCOS, v["foco_mouse"])
+        self.w_numlock.set_active(v["numlock"])
+        self.w_repeticao.set_value(v["repeticao"])
+        self.w_atraso.set_value(v["atraso"])
+        self.w_toque.set_active(v["toque"])
+        self.w_natural.set_active(v["natural"])
+        self.w_digitando.set_active(v["digitando"])
+        self.w_velocidade.set_value(round(v["velocidade"] * 10))
+        self.w_natural_mouse.set_active(v["natural_mouse"])
+        self.w_velocidade_mouse.set_value(round(v["velocidade_mouse"] * 10))
+        self.w_voltar.set_active(v["voltar_area"])
+        self.w_vazia.set_active(v["area_vazia_inicio"])
+        if v.get("tema"):  # None: "Padrão Umbriel" deixa o tema como está
+            _escolha(self.w_tema, TEMAS, v["tema"])
+        if v.get("papel"):
+            self.papel = v["papel"]
+            self.l_papel.set_text(os.path.basename(self.papel))
+            self._papel_na_lista()
         self.restaurar_skel = v.get("restaurar_skel", False)
 
     def coletar(self):
@@ -541,10 +898,25 @@ class JanelaTweaks(Gtk.ApplicationWindow):
             "titulo": self._valor_dd(self.w_titulo),
             "botoes_lado": self._valor_dd(self.w_lado),
             "animacoes": self.w_animacoes.get_active(),
+            "foco_mouse": self._valor_dd(self.w_foco),
+            "numlock": self.w_numlock.get_active(),
+            "repeticao": int(self.w_repeticao.get_value()),
+            "atraso": int(self.w_atraso.get_value()),
+            "toque": self.w_toque.get_active(),
+            "natural": self.w_natural.get_active(),
+            "digitando": self.w_digitando.get_active(),
+            "velocidade": round(self.w_velocidade.get_value() / 10, 1),
+            "natural_mouse": self.w_natural_mouse.get_active(),
+            "velocidade_mouse": round(self.w_velocidade_mouse.get_value() / 10, 1),
+            "voltar_area": self.w_voltar.get_active(),
+            "area_vazia_inicio": self.w_vazia.get_active(),
+            "tema": self._valor_dd(self.w_tema),
+            "papel": self.papel,
             "restaurar_skel": self.restaurar_skel,
         }
 
     def recarregar(self):
+        self.papel = None
         self.modo_pendente = None
         self.restaurar_skel = False
         self.antes = valores_atuais()
@@ -574,7 +946,8 @@ class JanelaTweaks(Gtk.ApplicationWindow):
     def ao_clicar_umbriel(self, *_args):
         self.mostrar(valores_umbriel())
         self.modo_pendente = "padrao"
-        self.status(_("🔵 Valores padrão do Umbriel carregados. Clique em ✅ Aplicar."))
+        self.status(_("🔵 Valores padrão do Umbriel carregados (o tema e o papel de parede "
+                      "ficam como estão). Clique em ✅ Aplicar."))
 
     def ao_clicar_aplicar(self, *_args):
         # botão de padrão: marca o modo ANTES de gravar (ao sair do modo Usuário,
@@ -631,12 +1004,25 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         except OSError:
             pass
 
+    def ao_clicar_editar(self, *_args):
+        if not os.path.exists(CONFIG_UMBRIEL) and os.path.exists(
+                os.path.join(SKEL_UMBRIEL, "config.toml")):
+            os.makedirs(PASTA_UMBRIEL, exist_ok=True)
+            shutil.copy2(os.path.join(SKEL_UMBRIEL, "config.toml"), CONFIG_UMBRIEL)
+        try:
+            subprocess.Popen(["xdg-open", CONFIG_UMBRIEL], stdin=subprocess.DEVNULL,
+                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                             start_new_session=True)
+            self.status(_("📝 Abrindo %s") % CONFIG_UMBRIEL)
+        except OSError:
+            self.status(f"ℹ️ {CONFIG_UMBRIEL}")
+
     def ao_clicar_sobre(self, *_args):
         sobre = Gtk.AboutDialog(transient_for=self, modal=True)
         sobre.set_program_name("VoidBR Umbriel Tweaks")
         sobre.set_version(VERSAO)
-        sobre.set_comments(_("Ajustes do VoidBR no Umbriel:\nlayout, janelas,\n"
-                             "idioma e região."))
+        sobre.set_comments(_("Ajustes do VoidBR no Umbriel:\nlayout, janelas, aparência,\n"
+                             "papel de parede, teclado, áreas de trabalho,\nidioma e região."))
         sobre.set_authors(["Vilmar Catafesta <vcatafesta@gmail.com>"])
         sobre.set_copyright("© 2026 Vilmar Catafesta")
         sobre.set_website("https://voidbr.org")
@@ -664,7 +1050,7 @@ def main():
         print(f"voidbr-umbriel-tweaks {VERSAO}")
         return 0
     if "--help" in args or "-h" in args:
-        print(_("Uso: voidbr-umbriel-tweaks [--aba layout|janelas|regiao]"))
+        print(_("Uso: voidbr-umbriel-tweaks [--aba layout|janelas|aparencia|papel|teclado|areas|regiao]"))
         return 0
     aba = None
     if "--aba" in args:

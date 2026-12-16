@@ -4,8 +4,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: voidbr-umbriel-tweaks\n"
-"POT-Creation-Date: 2026-12-13 16:16-0400\n"
-"PO-Revision-Date: 2026-12-13 16:16-0400\n"
+"POT-Creation-Date: 2026-12-16 00:16-0400\n"
+"PO-Revision-Date: 2026-12-16 00:16-0400\n"
 "Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
 "Language-Team: zh_TW <https://github.com/chililinux/chili-tradutor-go>\n"
 "Language: zh_TW\n"
@@ -14,211 +14,434 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:88
+#: usr/local/bin/voidbr-umbriel-tweaks:109
 msgid "Rolagem (colunas lado a lado)"
 msgstr "捲動（欄並排）"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:89
+#: usr/local/bin/voidbr-umbriel-tweaks:110
 msgid "Espiral (divide a tela ao meio)"
 msgstr "螺旋（螢幕對半分）"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:90
+#: usr/local/bin/voidbr-umbriel-tweaks:111
 msgid "Mestre (uma principal e uma pilha)"
 msgstr "主從（一個主視窗加一個堆疊）"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:91
+#: usr/local/bin/voidbr-umbriel-tweaks:112
 msgid "Flutuante (janelas soltas)"
 msgstr "浮動（自由視窗）"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:92
+#: usr/local/bin/voidbr-umbriel-tweaks:113
 msgid "Sem barra de título"
 msgstr "無標題列"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:93
+#: usr/local/bin/voidbr-umbriel-tweaks:114
 msgid "Só quando o app pedir"
 msgstr "僅在應用程式要求時"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:94
+#: usr/local/bin/voidbr-umbriel-tweaks:115
 msgid "Mostrar"
 msgstr "顯示"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:95
+#: usr/local/bin/voidbr-umbriel-tweaks:116
 msgid "➡️ Direita"
 msgstr "➡️ 右側"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:95
+#: usr/local/bin/voidbr-umbriel-tweaks:116
 msgid "⬅️ Esquerda"
 msgstr "⬅️ 左側"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:249
+#: usr/local/bin/voidbr-umbriel-tweaks:117
+msgid "🌙 Escuro"
+msgstr "🌙 深色"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:117
+msgid "☀️ Claro"
+msgstr "☀️ 淺色"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:118
+msgid "🌗 Automático (pela hora do dia)"
+msgstr "🌗 自動（依時間）"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:119
+msgid "Só ao clicar"
+msgstr "僅在點擊時"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:120
+msgid "Ao passar o mouse sobre a janela"
+msgstr "滑鼠移到視窗上時"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:121
+msgid "Sempre a janela sob o mouse"
+msgstr "總是滑鼠下的視窗"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:459
 msgid "config.toml e noctalia.toml do VoidBR (cópia em *.bak-voidbr)"
 msgstr "VoidBR 的 config.toml 和 noctalia.toml（副本在 *.bak-voidbr）"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:264
+#: usr/local/bin/voidbr-umbriel-tweaks:462
+msgid "tema"
+msgstr "主題"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:463
+msgid "papel de parede"
+msgstr "桌布"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:482
 msgid "# Gerado pelo VoidBR Umbriel Tweaks. Não edite: use o app.\n"
 msgstr "# 由 VoidBR Umbriel Tweaks 產生。請勿編輯，請使用應用程式。\n"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:280
+#: usr/local/bin/voidbr-umbriel-tweaks:500
 msgid "layout"
 msgstr "版面配置"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:280
+#: usr/local/bin/voidbr-umbriel-tweaks:500
 msgid "espaço entre janelas"
 msgstr "視窗間距"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:281
+#: usr/local/bin/voidbr-umbriel-tweaks:501
 msgid "borda"
 msgstr "邊框"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:281
+#: usr/local/bin/voidbr-umbriel-tweaks:501
 msgid "cantos"
 msgstr "圓角"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:281
+#: usr/local/bin/voidbr-umbriel-tweaks:501
 msgid "barra de título"
 msgstr "標題列"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:282
+#: usr/local/bin/voidbr-umbriel-tweaks:502
 msgid "lado dos botões"
 msgstr "按鈕位置"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:282
+#: usr/local/bin/voidbr-umbriel-tweaks:502
 msgid "animações"
 msgstr "動畫"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:324
+#: usr/local/bin/voidbr-umbriel-tweaks:503
+msgid "foco segue o mouse"
+msgstr "焦點跟隨滑鼠"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:503
+msgid "Num Lock"
+msgstr "數字鎖定"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:504
+msgid "teclado"
+msgstr "鍵盤"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:505 usr/local/bin/voidbr-umbriel-tweaks:506
+msgid "touchpad"
+msgstr "觸控板"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:506 usr/local/bin/voidbr-umbriel-tweaks:507
+msgid "mouse"
+msgstr "滑鼠"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:507 usr/local/bin/voidbr-umbriel-tweaks:508
+msgid "áreas de trabalho"
+msgstr "工作區"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:550
 msgid "Diminuir a fonte (Ctrl -)"
 msgstr "縮小字型（Ctrl -）"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:325
+#: usr/local/bin/voidbr-umbriel-tweaks:551
 msgid "Tamanho normal (Ctrl 0)"
 msgstr "正常大小（Ctrl 0）"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:326
+#: usr/local/bin/voidbr-umbriel-tweaks:552
 msgid "Aumentar a fonte (Ctrl +)"
 msgstr "放大字型（Ctrl +）"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:334
+#: usr/local/bin/voidbr-umbriel-tweaks:560
+msgid "📝 Editar o config do Umbriel"
+msgstr "📝 編輯 Umbriel 設定"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:561
 msgid "ℹ️ Sobre / Créditos"
 msgstr "ℹ️ 關於 / 致謝"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:360
-msgid "Layout, janelas, idioma e região"
-msgstr "版面配置、視窗、語言和地區"
+#: usr/local/bin/voidbr-umbriel-tweaks:588
+msgid "Layout, janelas, aparência, papel de parede, teclado, áreas de trabalho, idioma e região"
+msgstr "版面配置、視窗、外觀、桌布、鍵盤、工作區、語言和地區"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:368
+#: usr/local/bin/voidbr-umbriel-tweaks:597
 msgid "🧱 Layout"
 msgstr "🧱 版面配置"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:369
+#: usr/local/bin/voidbr-umbriel-tweaks:598
 msgid "🪟 Janelas"
 msgstr "🪟 視窗"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:381
+#: usr/local/bin/voidbr-umbriel-tweaks:599
+msgid "🎨 Aparência"
+msgstr "🎨 外觀"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:600
+msgid "🖼️ Papel de parede"
+msgstr "🖼️ 桌布"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:601
+msgid "⌨️ Teclado, mouse e touchpad"
+msgstr "⌨️ 鍵盤、滑鼠和觸控板"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:603
+msgid "🗂️ Áreas de trabalho"
+msgstr "🗂️ 工作區"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:622
 msgid "🌐 Idioma e região"
 msgstr "🌐 語言和地區"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:385
+#: usr/local/bin/voidbr-umbriel-tweaks:626
 #, python-format
 msgid "aba Idioma e região desligada: %s"
 msgstr "「語言和地區」分頁已關閉：%s"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:397
+#: usr/local/bin/voidbr-umbriel-tweaks:638
 msgid "🔵 Padrão Umbriel"
 msgstr "🔵 Umbriel 預設"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:400
+#: usr/local/bin/voidbr-umbriel-tweaks:641
 msgid "↩️ Padrão VoidBR"
 msgstr "↩️ VoidBR 預設"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:403
+#: usr/local/bin/voidbr-umbriel-tweaks:644
 msgid "✅ Aplicar"
 msgstr "✅ 套用"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:483
+#: usr/local/bin/voidbr-umbriel-tweaks:728
 msgid "Layout"
 msgstr "版面配置"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:484
+#: usr/local/bin/voidbr-umbriel-tweaks:729
 msgid "Modo"
 msgstr "模式"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:485
+#: usr/local/bin/voidbr-umbriel-tweaks:730
 msgid "como as janelas novas dividem a área de trabalho"
 msgstr "新視窗如何分配工作區"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:486
+#: usr/local/bin/voidbr-umbriel-tweaks:731
 msgid "Espaço entre janelas"
 msgstr "視窗間距"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:487
-msgid "A barra, o papel de parede e a tela de login ficam no Settings do Noctalia."
-msgstr "列、桌布和登入畫面在 Noctalia 的設定中。"
+#: usr/local/bin/voidbr-umbriel-tweaks:732
+msgid "A barra e a tela de login ficam no Settings do Noctalia."
+msgstr "列與登入畫面在 Noctalia 的設定中調整。"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:495
+#: usr/local/bin/voidbr-umbriel-tweaks:740
 msgid "Moldura"
 msgstr "邊框"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:496
+#: usr/local/bin/voidbr-umbriel-tweaks:741
 msgid "Borda"
 msgstr "邊框寬度"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:497
+#: usr/local/bin/voidbr-umbriel-tweaks:742
 msgid "Cantos arredondados"
 msgstr "圓角"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:498 usr/local/bin/voidbr-umbriel-tweaks:499
+#: usr/local/bin/voidbr-umbriel-tweaks:743 usr/local/bin/voidbr-umbriel-tweaks:744
 msgid "Barra de título"
 msgstr "標題列"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:500
+#: usr/local/bin/voidbr-umbriel-tweaks:745
 msgid "Lado dos botões"
 msgstr "按鈕位置"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:501
+#: usr/local/bin/voidbr-umbriel-tweaks:746
 msgid "Efeitos"
 msgstr "效果"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:502
+#: usr/local/bin/voidbr-umbriel-tweaks:747
 msgid "Animações"
 msgstr "動畫"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:534
+#: usr/local/bin/voidbr-umbriel-tweaks:748
+msgid "Comportamento"
+msgstr "行為"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:749
+msgid "Foco segue o mouse"
+msgstr "焦點跟隨滑鼠"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:750
+msgid "qual janela recebe o teclado"
+msgstr "哪個視窗接收鍵盤輸入"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:760
+msgid "Aparência"
+msgstr "外觀"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:761
+msgid "Tema"
+msgstr "主題"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:762
+msgid "O Noctalia tira as cores do papel de parede e pinta a barra, as janelas e os apps GTK e Qt."
+msgstr "Noctalia 從桌布取色，為列、視窗以及 GTK 和 Qt 應用程式著色。"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:767
+msgid "Papel de parede"
+msgstr "桌布"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:769
+msgid "Imagem"
+msgstr "圖片"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:770
+msgid "Imagens do VoidBR e de ~/.local/share/backgrounds."
+msgstr "VoidBR 和 ~/.local/share/backgrounds 中的圖片。"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:772
+msgid "Escolhida"
+msgstr "已選"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:775
+msgid "🖼️ Escolher…"
+msgstr "🖼️ 選擇…"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:779
+msgid "Vale para todos os monitores. As cores do tema acompanham o papel."
+msgstr "適用於所有螢幕。主題顏色隨桌布變化。"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:783
+msgid "Teclado"
+msgstr "鍵盤"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:784
+msgid "ℹ️ O layout do teclado é o do sistema, o mesmo do terminal e da tela de login: troque na aba 🌐 Idioma e região."
+msgstr "ℹ️ 鍵盤配置使用系統設定，與終端機和登入畫面相同：請在 🌐 語言和地區 分頁中變更。"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:786
+msgid "Num Lock ligado ao entrar"
+msgstr "登入時開啟數字鎖定"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:786
+msgid "Vale no próximo login."
+msgstr "下次登入時生效。"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:787
+msgid "Velocidade de repetição"
+msgstr "重複速度"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:788
+msgid "Quantas vezes por segundo a tecla segurada se repete."
+msgstr "按住按鍵時每秒重複的次數。"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:789
+msgid "Espera antes de repetir"
+msgstr "重複前的等待時間"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:790
+msgid "Touchpad"
+msgstr "觸控板"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:791
+msgid "Toque para clicar"
+msgstr "輕觸點擊"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:792 usr/local/bin/voidbr-umbriel-tweaks:799
+msgid "Rolagem natural"
+msgstr "自然捲動"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:793
+msgid "O conteúdo acompanha os dedos, como no celular."
+msgstr "內容跟隨手指移動，就像手機一樣。"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:794
+msgid "Desligar enquanto digita"
+msgstr "打字時停用"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:795
+msgid "Evita clique sem querer com a palma da mão."
+msgstr "避免手掌誤觸點擊。"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:796 usr/local/bin/voidbr-umbriel-tweaks:800
+msgid "Velocidade do ponteiro"
+msgstr "指標速度"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:797 usr/local/bin/voidbr-umbriel-tweaks:801
+msgid "0 é o padrão."
+msgstr "0 為預設值。"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:798
+msgid "Mouse"
+msgstr "滑鼠"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:805
+msgid "Áreas de trabalho"
+msgstr "工作區"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:806
+msgid "Repetir o atalho volta à área anterior"
+msgstr "再按一次快捷鍵回到上一個工作區"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:807
+msgid "Super+N na área em que você já está leva para a de antes."
+msgstr "在目前工作區按 Super+N 會回到之前的工作區。"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:808
+msgid "Uma área vazia também no começo"
+msgstr "開頭也保留一個空工作區"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:809
+msgid "No Umbriel as áreas aparecem sozinhas: sempre sobra uma vazia no fim. Super+1…9 vai para a área; Super+Shift+1…9 leva a janela junto."
+msgstr "Umbriel 中工作區會自動出現：末尾總留有一個空的。Super+1…9 切換到工作區；Super+Shift+1…9 帶著視窗一起移動。"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:836
+msgid "Escolha o papel de parede"
+msgstr "選擇桌布"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:838
+msgid "Imagens"
+msgstr "圖片"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:924
 msgid "✔ Configurações atuais carregadas."
 msgstr "✔ 已載入目前設定。"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:543
+#: usr/local/bin/voidbr-umbriel-tweaks:941
 msgid "↩️ Valores padrão do VoidBR carregados. Ao clicar em ✅ Aplicar, o config.toml e o noctalia.toml voltam aos do VoidBR (os atuais ficam em *.bak-voidbr)."
 msgstr "↩️ 已載入 VoidBR 預設值。按下 ✅ 套用後，config.toml 和 noctalia.toml 會恢復為 VoidBR 的版本（目前檔案保存在 *.bak-voidbr）。"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:549
-msgid "🔵 Valores padrão do Umbriel carregados. Clique em ✅ Aplicar."
-msgstr "🔵 已載入 Umbriel 預設值。請按一下 ✅ 套用。"
+#: usr/local/bin/voidbr-umbriel-tweaks:948
+msgid "🔵 Valores padrão do Umbriel carregados (o tema e o papel de parede ficam como estão). Clique em ✅ Aplicar."
+msgstr "🔵 已載入 Umbriel 預設值（主題和桌布保持不變）。請點選 ✅ 套用。"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:562
+#: usr/local/bin/voidbr-umbriel-tweaks:970
 #, python-format
 msgid " — o resto foi aplicado: %s."
 msgstr " — 其餘已套用：%s。"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:564
+#: usr/local/bin/voidbr-umbriel-tweaks:972
 #, python-format
 msgid "✅ Aplicado: %s."
 msgstr "✅ 已套用：%s。"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:566
+#: usr/local/bin/voidbr-umbriel-tweaks:974
 msgid "ℹ️ Nada mudou."
 msgstr "ℹ️ 沒有任何變更。"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:602
+#: usr/local/bin/voidbr-umbriel-tweaks:1015
+#, python-format
+msgid "📝 Abrindo %s"
+msgstr "📝 正在開啟 %s"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:1023
 msgid ""
 "Ajustes do VoidBR no Umbriel:\n"
-"layout, janelas,\n"
+"layout, janelas, aparência,\n"
+"papel de parede, teclado, áreas de trabalho,\n"
 "idioma e região."
 msgstr ""
-"VoidBR 的 Umbriel 調整：\n"
-"版面配置、視窗、\n"
+"Umbriel 的 VoidBR 設定：\n"
+"版面配置、視窗、外觀、\n"
+"桌布、鍵盤、工作區、\n"
 "語言和地區。"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:631
-msgid "Uso: voidbr-umbriel-tweaks [--aba layout|janelas|regiao]"
-msgstr "用法：voidbr-umbriel-tweaks [--aba layout|janelas|regiao]"
+#: usr/local/bin/voidbr-umbriel-tweaks:1052
+msgid "Uso: voidbr-umbriel-tweaks [--aba layout|janelas|aparencia|papel|teclado|areas|regiao]"
+msgstr "用法：voidbr-umbriel-tweaks [--aba layout|janelas|aparencia|papel|teclado|areas|regiao]"

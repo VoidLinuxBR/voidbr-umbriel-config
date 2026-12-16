@@ -4,8 +4,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: voidbr-umbriel-tweaks\n"
-"POT-Creation-Date: 2026-12-13 16:16-0400\n"
-"PO-Revision-Date: 2026-12-13 16:16-0400\n"
+"POT-Creation-Date: 2026-12-16 00:16-0400\n"
+"PO-Revision-Date: 2026-12-16 00:16-0400\n"
 "Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
 "Language-Team: ru <https://github.com/chililinux/chili-tradutor-go>\n"
 "Language: ru\n"
@@ -14,211 +14,434 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:88
+#: usr/local/bin/voidbr-umbriel-tweaks:109
 msgid "Rolagem (colunas lado a lado)"
 msgstr "Прокрутка (столбцы рядом)"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:89
+#: usr/local/bin/voidbr-umbriel-tweaks:110
 msgid "Espiral (divide a tela ao meio)"
 msgstr "Спираль (делит экран пополам)"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:90
+#: usr/local/bin/voidbr-umbriel-tweaks:111
 msgid "Mestre (uma principal e uma pilha)"
 msgstr "Мастер (главное окно и стопка)"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:91
+#: usr/local/bin/voidbr-umbriel-tweaks:112
 msgid "Flutuante (janelas soltas)"
 msgstr "Плавающий (свободные окна)"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:92
+#: usr/local/bin/voidbr-umbriel-tweaks:113
 msgid "Sem barra de título"
 msgstr "Без заголовка"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:93
+#: usr/local/bin/voidbr-umbriel-tweaks:114
 msgid "Só quando o app pedir"
 msgstr "Только когда приложение просит"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:94
+#: usr/local/bin/voidbr-umbriel-tweaks:115
 msgid "Mostrar"
 msgstr "Показывать"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:95
+#: usr/local/bin/voidbr-umbriel-tweaks:116
 msgid "➡️ Direita"
 msgstr "➡️ Справа"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:95
+#: usr/local/bin/voidbr-umbriel-tweaks:116
 msgid "⬅️ Esquerda"
 msgstr "⬅️ Слева"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:249
+#: usr/local/bin/voidbr-umbriel-tweaks:117
+msgid "🌙 Escuro"
+msgstr "🌙 Тёмный"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:117
+msgid "☀️ Claro"
+msgstr "☀️ Светлый"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:118
+msgid "🌗 Automático (pela hora do dia)"
+msgstr "🌗 Автоматически (по времени суток)"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:119
+msgid "Só ao clicar"
+msgstr "Только по щелчку"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:120
+msgid "Ao passar o mouse sobre a janela"
+msgstr "При наведении мыши на окно"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:121
+msgid "Sempre a janela sob o mouse"
+msgstr "Всегда окно под мышью"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:459
 msgid "config.toml e noctalia.toml do VoidBR (cópia em *.bak-voidbr)"
 msgstr "config.toml и noctalia.toml от VoidBR (копия в *.bak-voidbr)"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:264
+#: usr/local/bin/voidbr-umbriel-tweaks:462
+msgid "tema"
+msgstr "тема"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:463
+msgid "papel de parede"
+msgstr "обои"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:482
 msgid "# Gerado pelo VoidBR Umbriel Tweaks. Não edite: use o app.\n"
 msgstr "# Создано VoidBR Umbriel Tweaks. Не редактируйте: используйте приложение.\n"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:280
+#: usr/local/bin/voidbr-umbriel-tweaks:500
 msgid "layout"
 msgstr "раскладка окон"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:280
+#: usr/local/bin/voidbr-umbriel-tweaks:500
 msgid "espaço entre janelas"
 msgstr "отступ между окнами"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:281
+#: usr/local/bin/voidbr-umbriel-tweaks:501
 msgid "borda"
 msgstr "рамка"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:281
+#: usr/local/bin/voidbr-umbriel-tweaks:501
 msgid "cantos"
 msgstr "углы"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:281
+#: usr/local/bin/voidbr-umbriel-tweaks:501
 msgid "barra de título"
 msgstr "заголовок окна"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:282
+#: usr/local/bin/voidbr-umbriel-tweaks:502
 msgid "lado dos botões"
 msgstr "сторона кнопок"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:282
+#: usr/local/bin/voidbr-umbriel-tweaks:502
 msgid "animações"
 msgstr "анимация"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:324
+#: usr/local/bin/voidbr-umbriel-tweaks:503
+msgid "foco segue o mouse"
+msgstr "фокус следует за мышью"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:503
+msgid "Num Lock"
+msgstr "Num Lock"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:504
+msgid "teclado"
+msgstr "клавиатура"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:505 usr/local/bin/voidbr-umbriel-tweaks:506
+msgid "touchpad"
+msgstr "тачпад"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:506 usr/local/bin/voidbr-umbriel-tweaks:507
+msgid "mouse"
+msgstr "мышь"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:507 usr/local/bin/voidbr-umbriel-tweaks:508
+msgid "áreas de trabalho"
+msgstr "рабочие столы"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:550
 msgid "Diminuir a fonte (Ctrl -)"
 msgstr "Уменьшить шрифт (Ctrl -)"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:325
+#: usr/local/bin/voidbr-umbriel-tweaks:551
 msgid "Tamanho normal (Ctrl 0)"
 msgstr "Обычный размер (Ctrl 0)"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:326
+#: usr/local/bin/voidbr-umbriel-tweaks:552
 msgid "Aumentar a fonte (Ctrl +)"
 msgstr "Увеличить шрифт (Ctrl +)"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:334
+#: usr/local/bin/voidbr-umbriel-tweaks:560
+msgid "📝 Editar o config do Umbriel"
+msgstr "📝 Изменить конфигурацию Umbriel"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:561
 msgid "ℹ️ Sobre / Créditos"
 msgstr "ℹ️ О программе / Авторы"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:360
-msgid "Layout, janelas, idioma e região"
-msgstr "Раскладка окон, окна, язык и регион"
+#: usr/local/bin/voidbr-umbriel-tweaks:588
+msgid "Layout, janelas, aparência, papel de parede, teclado, áreas de trabalho, idioma e região"
+msgstr "Раскладка окон, окна, внешний вид, обои, клавиатура, рабочие столы, язык и регион"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:368
+#: usr/local/bin/voidbr-umbriel-tweaks:597
 msgid "🧱 Layout"
 msgstr "🧱 Раскладка окон"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:369
+#: usr/local/bin/voidbr-umbriel-tweaks:598
 msgid "🪟 Janelas"
 msgstr "🪟 Окна"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:381
+#: usr/local/bin/voidbr-umbriel-tweaks:599
+msgid "🎨 Aparência"
+msgstr "🎨 Внешний вид"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:600
+msgid "🖼️ Papel de parede"
+msgstr "🖼️ Обои"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:601
+msgid "⌨️ Teclado, mouse e touchpad"
+msgstr "⌨️ Клавиатура, мышь и тачпад"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:603
+msgid "🗂️ Áreas de trabalho"
+msgstr "🗂️ Рабочие столы"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:622
 msgid "🌐 Idioma e região"
 msgstr "🌐 Язык и регион"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:385
+#: usr/local/bin/voidbr-umbriel-tweaks:626
 #, python-format
 msgid "aba Idioma e região desligada: %s"
 msgstr "вкладка «Язык и регион» отключена: %s"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:397
+#: usr/local/bin/voidbr-umbriel-tweaks:638
 msgid "🔵 Padrão Umbriel"
 msgstr "🔵 Стандарт Umbriel"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:400
+#: usr/local/bin/voidbr-umbriel-tweaks:641
 msgid "↩️ Padrão VoidBR"
 msgstr "↩️ Стандарт VoidBR"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:403
+#: usr/local/bin/voidbr-umbriel-tweaks:644
 msgid "✅ Aplicar"
 msgstr "✅ Применить"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:483
+#: usr/local/bin/voidbr-umbriel-tweaks:728
 msgid "Layout"
 msgstr "Раскладка окон"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:484
+#: usr/local/bin/voidbr-umbriel-tweaks:729
 msgid "Modo"
 msgstr "Режим"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:485
+#: usr/local/bin/voidbr-umbriel-tweaks:730
 msgid "como as janelas novas dividem a área de trabalho"
 msgstr "как новые окна делят рабочий стол"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:486
+#: usr/local/bin/voidbr-umbriel-tweaks:731
 msgid "Espaço entre janelas"
 msgstr "Отступ между окнами"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:487
-msgid "A barra, o papel de parede e a tela de login ficam no Settings do Noctalia."
-msgstr "Панель, обои и экран входа — в настройках Noctalia."
+#: usr/local/bin/voidbr-umbriel-tweaks:732
+msgid "A barra e a tela de login ficam no Settings do Noctalia."
+msgstr "Панель и экран входа настраиваются в параметрах Noctalia."
 
-#: usr/local/bin/voidbr-umbriel-tweaks:495
+#: usr/local/bin/voidbr-umbriel-tweaks:740
 msgid "Moldura"
 msgstr "Рамка"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:496
+#: usr/local/bin/voidbr-umbriel-tweaks:741
 msgid "Borda"
 msgstr "Рамка"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:497
+#: usr/local/bin/voidbr-umbriel-tweaks:742
 msgid "Cantos arredondados"
 msgstr "Скруглённые углы"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:498 usr/local/bin/voidbr-umbriel-tweaks:499
+#: usr/local/bin/voidbr-umbriel-tweaks:743 usr/local/bin/voidbr-umbriel-tweaks:744
 msgid "Barra de título"
 msgstr "Заголовок окна"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:500
+#: usr/local/bin/voidbr-umbriel-tweaks:745
 msgid "Lado dos botões"
 msgstr "Сторона кнопок"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:501
+#: usr/local/bin/voidbr-umbriel-tweaks:746
 msgid "Efeitos"
 msgstr "Эффекты"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:502
+#: usr/local/bin/voidbr-umbriel-tweaks:747
 msgid "Animações"
 msgstr "Анимация"
 
-#: usr/local/bin/voidbr-umbriel-tweaks:534
+#: usr/local/bin/voidbr-umbriel-tweaks:748
+msgid "Comportamento"
+msgstr "Поведение"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:749
+msgid "Foco segue o mouse"
+msgstr "Фокус следует за мышью"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:750
+msgid "qual janela recebe o teclado"
+msgstr "какое окно получает ввод с клавиатуры"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:760
+msgid "Aparência"
+msgstr "Внешний вид"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:761
+msgid "Tema"
+msgstr "Тема"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:762
+msgid "O Noctalia tira as cores do papel de parede e pinta a barra, as janelas e os apps GTK e Qt."
+msgstr "Noctalia берёт цвета из обоев и раскрашивает панель, окна и приложения GTK и Qt."
+
+#: usr/local/bin/voidbr-umbriel-tweaks:767
+msgid "Papel de parede"
+msgstr "Обои"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:769
+msgid "Imagem"
+msgstr "Изображение"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:770
+msgid "Imagens do VoidBR e de ~/.local/share/backgrounds."
+msgstr "Изображения VoidBR и из ~/.local/share/backgrounds."
+
+#: usr/local/bin/voidbr-umbriel-tweaks:772
+msgid "Escolhida"
+msgstr "Выбрано"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:775
+msgid "🖼️ Escolher…"
+msgstr "🖼️ Выбрать…"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:779
+msgid "Vale para todos os monitores. As cores do tema acompanham o papel."
+msgstr "Действует на всех мониторах. Цвета темы следуют за обоями."
+
+#: usr/local/bin/voidbr-umbriel-tweaks:783
+msgid "Teclado"
+msgstr "Клавиатура"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:784
+msgid "ℹ️ O layout do teclado é o do sistema, o mesmo do terminal e da tela de login: troque na aba 🌐 Idioma e região."
+msgstr "ℹ️ Раскладка клавиатуры — системная, та же, что в терминале и на экране входа: меняется на вкладке 🌐 Язык и регион."
+
+#: usr/local/bin/voidbr-umbriel-tweaks:786
+msgid "Num Lock ligado ao entrar"
+msgstr "Num Lock включён при входе"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:786
+msgid "Vale no próximo login."
+msgstr "Начнёт действовать при следующем входе."
+
+#: usr/local/bin/voidbr-umbriel-tweaks:787
+msgid "Velocidade de repetição"
+msgstr "Скорость повтора"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:788
+msgid "Quantas vezes por segundo a tecla segurada se repete."
+msgstr "Сколько раз в секунду повторяется удерживаемая клавиша."
+
+#: usr/local/bin/voidbr-umbriel-tweaks:789
+msgid "Espera antes de repetir"
+msgstr "Задержка перед повтором"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:790
+msgid "Touchpad"
+msgstr "Тачпад"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:791
+msgid "Toque para clicar"
+msgstr "Касание для щелчка"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:792 usr/local/bin/voidbr-umbriel-tweaks:799
+msgid "Rolagem natural"
+msgstr "Естественная прокрутка"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:793
+msgid "O conteúdo acompanha os dedos, como no celular."
+msgstr "Содержимое движется за пальцами, как на телефоне."
+
+#: usr/local/bin/voidbr-umbriel-tweaks:794
+msgid "Desligar enquanto digita"
+msgstr "Отключать при наборе текста"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:795
+msgid "Evita clique sem querer com a palma da mão."
+msgstr "Защищает от случайных нажатий ладонью."
+
+#: usr/local/bin/voidbr-umbriel-tweaks:796 usr/local/bin/voidbr-umbriel-tweaks:800
+msgid "Velocidade do ponteiro"
+msgstr "Скорость указателя"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:797 usr/local/bin/voidbr-umbriel-tweaks:801
+msgid "0 é o padrão."
+msgstr "0 — значение по умолчанию."
+
+#: usr/local/bin/voidbr-umbriel-tweaks:798
+msgid "Mouse"
+msgstr "Мышь"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:805
+msgid "Áreas de trabalho"
+msgstr "Рабочие столы"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:806
+msgid "Repetir o atalho volta à área anterior"
+msgstr "Повторное нажатие возвращает на предыдущий стол"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:807
+msgid "Super+N na área em que você já está leva para a de antes."
+msgstr "Super+N на текущем столе переводит на предыдущий."
+
+#: usr/local/bin/voidbr-umbriel-tweaks:808
+msgid "Uma área vazia também no começo"
+msgstr "Пустой стол и в начале"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:809
+msgid "No Umbriel as áreas aparecem sozinhas: sempre sobra uma vazia no fim. Super+1…9 vai para a área; Super+Shift+1…9 leva a janela junto."
+msgstr "В Umbriel рабочие столы появляются сами: в конце всегда остаётся пустой. Super+1…9 — перейти на стол; Super+Shift+1…9 — перенести туда окно."
+
+#: usr/local/bin/voidbr-umbriel-tweaks:836
+msgid "Escolha o papel de parede"
+msgstr "Выберите обои"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:838
+msgid "Imagens"
+msgstr "Изображения"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:924
 msgid "✔ Configurações atuais carregadas."
 msgstr "✔ Текущие настройки загружены."
 
-#: usr/local/bin/voidbr-umbriel-tweaks:543
+#: usr/local/bin/voidbr-umbriel-tweaks:941
 msgid "↩️ Valores padrão do VoidBR carregados. Ao clicar em ✅ Aplicar, o config.toml e o noctalia.toml voltam aos do VoidBR (os atuais ficam em *.bak-voidbr)."
 msgstr "↩️ Значения VoidBR по умолчанию загружены. При нажатии ✅ Применить config.toml и noctalia.toml вернутся к варианту VoidBR (текущие сохранятся в *.bak-voidbr)."
 
-#: usr/local/bin/voidbr-umbriel-tweaks:549
-msgid "🔵 Valores padrão do Umbriel carregados. Clique em ✅ Aplicar."
-msgstr "🔵 Значения Umbriel по умолчанию загружены. Нажмите ✅ Применить."
+#: usr/local/bin/voidbr-umbriel-tweaks:948
+msgid "🔵 Valores padrão do Umbriel carregados (o tema e o papel de parede ficam como estão). Clique em ✅ Aplicar."
+msgstr "🔵 Загружены значения Umbriel по умолчанию (тема и обои не меняются). Нажмите ✅ Применить."
 
-#: usr/local/bin/voidbr-umbriel-tweaks:562
+#: usr/local/bin/voidbr-umbriel-tweaks:970
 #, python-format
 msgid " — o resto foi aplicado: %s."
 msgstr " — остальное применено: %s."
 
-#: usr/local/bin/voidbr-umbriel-tweaks:564
+#: usr/local/bin/voidbr-umbriel-tweaks:972
 #, python-format
 msgid "✅ Aplicado: %s."
 msgstr "✅ Применено: %s."
 
-#: usr/local/bin/voidbr-umbriel-tweaks:566
+#: usr/local/bin/voidbr-umbriel-tweaks:974
 msgid "ℹ️ Nada mudou."
 msgstr "ℹ️ Ничего не изменилось."
 
-#: usr/local/bin/voidbr-umbriel-tweaks:602
+#: usr/local/bin/voidbr-umbriel-tweaks:1015
+#, python-format
+msgid "📝 Abrindo %s"
+msgstr "📝 Открывается %s"
+
+#: usr/local/bin/voidbr-umbriel-tweaks:1023
 msgid ""
 "Ajustes do VoidBR no Umbriel:\n"
-"layout, janelas,\n"
+"layout, janelas, aparência,\n"
+"papel de parede, teclado, áreas de trabalho,\n"
 "idioma e região."
 msgstr ""
 "Настройки VoidBR для Umbriel:\n"
-"раскладка окон, окна,\n"
+"раскладка окон, окна, внешний вид,\n"
+"обои, клавиатура, рабочие столы,\n"
 "язык и регион."
 
-#: usr/local/bin/voidbr-umbriel-tweaks:631
-msgid "Uso: voidbr-umbriel-tweaks [--aba layout|janelas|regiao]"
-msgstr "Использование: voidbr-umbriel-tweaks [--aba layout|janelas|regiao]"
+#: usr/local/bin/voidbr-umbriel-tweaks:1052
+msgid "Uso: voidbr-umbriel-tweaks [--aba layout|janelas|aparencia|papel|teclado|areas|regiao]"
+msgstr "Использование: voidbr-umbriel-tweaks [--aba layout|janelas|aparencia|papel|teclado|areas|regiao]"

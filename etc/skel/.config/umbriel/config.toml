@@ -68,8 +68,9 @@ hide_when_single = true
 # sudo voidbr-keyboard <KEYMAP>. Não ponha layout/variant/model/options aqui:
 # no Umbriel este arquivo ganha do incluído e o teclado do sistema seria ignorado.
 # ==============================================================================
+# O Num Lock fica com o padrão do Umbriel (ligado): o VoidBR Umbriel Tweaks liga ou
+# desliga no voidbr-tweaks.toml (se ficasse aqui, este arquivo ganharia dele).
 [input.keyboard]
-numlock_toggle = true
 
 [input.cursor]
 theme = "Bibata-Modern-Ice"
