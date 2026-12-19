@@ -123,39 +123,54 @@ FOCOS = [("off", _("Só ao clicar")),
          ("always", _("Sempre a janela sob o mouse"))]
 
 CSS = """
-window { background-color: #1e1f29; }
-label { color: #f1f1f1; }
-.titulo-app { font-size: 20px; font-weight: 800; color: #7dd3fc; }
-.subtitulo { color: #a9b1d6; font-size: 12px; }
+/* Cores do tema do sistema (o Noctalia gera ~/.config/gtk-4.0/noctalia.css): o app
+   acompanha o tema escuro, o claro e as cores do papel de parede. */
+window { background-color: @window_bg_color; color: @window_fg_color; }
+label { color: @window_fg_color; }
+.titulo-app { font-size: 20px; font-weight: 800; color: @accent_color; }
+.subtitulo { color: alpha(@window_fg_color, 0.75); font-size: 12px; }
 .rotulo-campo { font-weight: bold; }
-.dica { color: #8a8fa8; font-size: 11px; }
-.secao { color: #7aa2f7; font-weight: bold; margin-top: 6px; }
-.aviso { color: #e0af68; }
-.conteudo button.botao-verde, .botao-verde { background: linear-gradient(180deg, #34d399, #059669); color: white;
+.dica { color: alpha(@window_fg_color, 0.6); font-size: 11px; }
+.secao { color: @accent_color; font-weight: bold; margin-top: 6px; }
+.aviso { color: @warning_color; }
+.conteudo button.botao-verde, .botao-verde { background: @accent_bg_color; color: @accent_fg_color;
     font-weight: bold; border-radius: 10px; padding: 10px 14px; }
-.conteudo button.botao-verde:hover, .botao-verde:hover { background: #34d399; }
-.conteudo button.botao-verde:disabled, .botao-verde:disabled { background: #2a4a3f; color: #8a8fa8; }
-.conteudo button.botao-laranja, .botao-laranja { background: linear-gradient(180deg, #fbbf24, #d97706); color: white;
+.conteudo button.botao-verde label, .botao-verde label { color: @accent_fg_color; }
+.conteudo button.botao-verde:hover, .botao-verde:hover { background: mix(@accent_bg_color, @window_fg_color, 0.2); }
+.conteudo button.botao-verde:disabled, .botao-verde:disabled { background: alpha(@accent_bg_color, 0.3); }
+.conteudo button.botao-verde:disabled label, .botao-verde:disabled label { color: alpha(@window_fg_color, 0.5); }
+.conteudo button.botao-laranja, .botao-laranja { background: @warning_bg_color; color: @warning_fg_color;
     font-weight: bold; border-radius: 10px; padding: 10px 14px; }
-.conteudo button.botao-laranja:hover, .botao-laranja:hover { background: #fbbf24; }
-.conteudo button.botao-azul, .botao-azul { background: linear-gradient(180deg, #60a5fa, #2563eb); color: white;
+.conteudo button.botao-laranja label, .botao-laranja label { color: @warning_fg_color; }
+.conteudo button.botao-laranja:hover, .botao-laranja:hover { background: mix(@warning_bg_color, @window_fg_color, 0.2); }
+.conteudo button.botao-azul, .botao-azul { background: mix(@accent_bg_color, @window_bg_color, 0.45); color: @window_fg_color;
     font-weight: bold; border-radius: 10px; padding: 10px 14px; }
-.conteudo button.botao-azul:hover, .botao-azul:hover { background: #60a5fa; }
-.caixa-status { background-color: #2a2b3a; border-radius: 10px; padding: 8px; }
-.cabecalho-app { background-color: #1a1b26; color: #f1f1f1; }
-.botao-fonte { font-weight: bold; padding: 2px 10px; min-height: 24px; background: #3b3d52;
-    color: #f1f1f1; border: 1px solid #4b4e66; }
-.botao-fonte label { color: #f1f1f1; }
-.botao-fonte:hover { background: #4b4e66; }
-.botao-fonte:disabled { background: #2a2b3a; }
-notebook > header, notebook > stack, scrolledwindow, viewport { background-color: #24283b; }
-notebook > header tab label { color: #a9b1d6; }
-notebook > header tab:checked label { color: #ffffff; }
-.conteudo button { background: #3b3d52; color: #f1f1f1; border: 1px solid #4b4e66; }
-.conteudo button label { color: #f1f1f1; }
-popover contents, popover arrow { background-color: #2a2b3a; }
-window.dialog button, window.messagedialog button { background: #3b3d52; border: 1px solid #4b4e66; }
-window.dialog button label, window.messagedialog button label { color: #f1f1f1; }
+.conteudo button.botao-azul label, .botao-azul label { color: @window_fg_color; }
+.conteudo button.botao-azul:hover, .botao-azul:hover { background: mix(@accent_bg_color, @window_bg_color, 0.65); }
+.caixa-status { background-color: @card_bg_color; color: @card_fg_color; border-radius: 10px; padding: 8px; }
+.cabecalho-app { background-color: @headerbar_bg_color; color: @headerbar_fg_color; }
+.botao-fonte { font-weight: bold; padding: 2px 10px; min-height: 24px;
+    background: mix(@card_bg_color, @window_fg_color, 0.12);
+    color: @window_fg_color; border: 1px solid alpha(@window_fg_color, 0.2); }
+.botao-fonte label { color: @window_fg_color; }
+.botao-fonte:hover { background: mix(@card_bg_color, @window_fg_color, 0.22); }
+.botao-fonte:disabled { background: @card_bg_color; }
+notebook > header, notebook > stack, scrolledwindow, viewport { background-color: @card_bg_color; }
+notebook > header tab label { color: alpha(@window_fg_color, 0.7); }
+notebook > header tab:checked label { color: @window_fg_color; }
+.conteudo button { background: mix(@card_bg_color, @window_fg_color, 0.12); color: @window_fg_color;
+    border: 1px solid alpha(@window_fg_color, 0.2); }
+.conteudo button label { color: @window_fg_color; }
+/* caixas de escolha, campos de texto e menus que abrem delas */
+dropdown > button, dropdown > button label { background: mix(@card_bg_color, @window_fg_color, 0.12);
+    color: @window_fg_color; }
+entry, spinbutton, spinbutton text { background: @view_bg_color; color: @view_fg_color; }
+popover contents, popover arrow { background-color: @popover_bg_color; color: @popover_fg_color; }
+popover listview, popover listview row, popover list, popover row { background: transparent; color: @popover_fg_color; }
+popover label, popover row label { color: @popover_fg_color; }
+window.dialog button, window.messagedialog button { background: mix(@card_bg_color, @window_fg_color, 0.12);
+    border: 1px solid alpha(@window_fg_color, 0.2); }
+window.dialog button label, window.messagedialog button label { color: @window_fg_color; }
 """
 
 
